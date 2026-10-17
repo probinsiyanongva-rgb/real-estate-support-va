@@ -25,7 +25,24 @@
 .small-note{font-size:.85rem;color:var(--ink-soft)}
 #certificateArea[hidden],#certificateActions[hidden]{display:none}
 @media print{.route-bar,.lesson-rail,.rail-toggle,.no-print,.final-hero,.final-panel:not(#certificate),.release-grid,.notice,.lesson-nav-footer,.storage-banner,#certificate>h2,#certificate>.small-note{display:none!important}#certificate{border:0;padding:0;margin:0;background:none}.page-shell{display:block;padding:0;max-width:none}.lesson-main{width:100%}#certificateArea{display:block!important}.certificate{margin:0 auto;break-inside:avoid;page-break-inside:avoid;max-width:none;padding:1.1rem 2.2rem;font-size:10.5pt;line-height:1.35}.certificate .seal{width:66px;height:66px;font-size:7pt}.certificate h2{margin:.5rem 0 .2rem!important;font-size:24pt}.certificate .name{margin:.45rem 0;font-size:18pt}.certificate .course-name{font-size:14pt;margin-top:.2rem}.certificate p{margin:.35rem auto}.certificate .certificate-note{margin-top:.7rem;font-size:8.5pt}.certificate h2{margin-top:1rem}}
-@page{size:letter landscape;margin:12mm}
+/* Print: zero page margin so browsers normally drop their own header/footer
+   (date, title, URL); the certificate supplies its own 12mm margin, fills
+   the landscape page, and centres its content vertically. */
+@page{size:letter landscape;margin:0}
+@media print{
+  html,body{margin:0!important;padding:0!important;background:#fff!important}
+  .page-shell,.lesson-main{margin:0!important;padding:0!important;max-width:none!important;width:auto!important}
+  #certificate{margin:0!important;padding:0!important}
+  #certificateArea{box-sizing:border-box;height:100vh;padding:12mm;display:flex!important;align-items:stretch;justify-content:center;overflow:hidden}
+  .certificate{box-sizing:border-box;width:100%;height:100%;margin:0!important;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:8mm 20mm;font-size:12pt;line-height:1.4}
+  .certificate>*{flex-shrink:0}
+  .certificate .seal{width:78px;height:78px;min-height:78px;font-size:8pt}
+  .certificate h2{font-size:32pt;margin:.6rem 0 .3rem!important}
+  .certificate .name{font-size:24pt;margin:.6rem 0}
+  .certificate .course-name{font-size:17pt;margin-top:.3rem}
+  .certificate p{margin:.45rem auto}
+  .certificate .certificate-note{font-size:9pt;max-width:82%;margin-top:1rem}
+}
 </style>
 </head>
 <body data-module-ids="cert-ack">
