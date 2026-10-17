@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Real Estate Support VA — Free Course</title>
 <meta name="description" content="A free, self-paced course teaching aspiring Filipino VAs how to support a real estate professional as an entry-level Real Estate Support VA.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%2730%27 fill=%27%23234F3D%27/%3E%3Ctext x=%2732%27 y=%2740%27 font-family=%27Arial%27 font-size=%2722%27 font-weight=%27700%27 fill=%27%23D5A23A%27 text-anchor=%27middle%27%3EVA%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="shared/course.css">
 <style>
   .hub-hero{
@@ -214,28 +215,28 @@
 
 <script src="shared/course.js"></script>
 <script>
-  // Compute simple per-module status from localStorage (module lesson-id manifests
-  // are only known once a module has been visited; this reads whatever the module
-  // page recorded under rsva:manifest:<module-id>).
+  // Per-module status on the hub uses the same requirement lists and the
+  // same completion rule (knowledge checks need a stored 80%+ pass) as the
+  // final completion stage, so the two pages never disagree.
   (function () {
-    function readStore() {
-      try { return JSON.parse(localStorage.getItem("rsva:progress:v1")) || {}; } catch (e) { return {}; }
+    var reqs = {};
+    Object.keys(RSVA.COURSE_REQUIREMENTS).forEach(function (k) { reqs[k] = RSVA.COURSE_REQUIREMENTS[k]; });
+    // Final stage: every module requirement plus the completion check itself.
+    reqs["final-review"] = Object.keys(RSVA.COURSE_REQUIREMENTS).reduce(function (a, k) { return a.concat(RSVA.COURSE_REQUIREMENTS[k]); }, []).concat(["final-review-complete"]);
+    function render() {
+      document.querySelectorAll("[data-status]").forEach(function (el) {
+        var ids = reqs[el.getAttribute("data-status")];
+        if (!ids || !ids.length) return;
+        var done = RSVA.completionCount(ids);
+        el.classList.toggle("done", done >= ids.length);
+        if (done === 0) el.textContent = "Not started";
+        else if (done >= ids.length) el.textContent = "Complete";
+        else el.textContent = done + " / " + ids.length + " done";
+      });
     }
-    var store = readStore();
-    document.querySelectorAll("[data-status]").forEach(function (el) {
-      var mod = el.getAttribute("data-status");
-      var manifestKey = "manifest:" + mod;
-      var manifest = store[manifestKey] && store[manifestKey].value;
-      if (!manifest || !manifest.length) return;
-      var done = manifest.filter(function (id) { return store[id] && store[id].complete; }).length;
-      if (done === 0) return;
-      if (done >= manifest.length) {
-        el.textContent = "Complete";
-        el.classList.add("done");
-      } else {
-        el.textContent = done + " / " + manifest.length + " done";
-      }
-    });
+    render();
+    window.addEventListener("pageshow", render);
+    window.addEventListener("storage", function (e) { if (e.key === RSVA.STORE_KEY) render(); });
   })();
 </script>
 </body>

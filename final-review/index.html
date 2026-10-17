@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Course Completion & Certificate — Real Estate Support VA | PVA Academy</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%2730%27 fill=%27%23234F3D%27/%3E%3Ctext x=%2732%27 y=%2740%27 font-family=%27Arial%27 font-size=%2722%27 font-weight=%27700%27 fill=%27%23D5A23A%27 text-anchor=%27middle%27%3EVA%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="../shared/course.css">
 <style>
 .final-hero{padding:2rem;background:var(--ledger);color:#fff;border-radius:16px;margin-bottom:1.5rem;border-bottom:4px solid var(--brass)}
@@ -23,7 +24,8 @@
 .eligibility{font-weight:700;margin:.8rem 0}
 .small-note{font-size:.85rem;color:var(--ink-soft)}
 #certificateArea[hidden],#certificateActions[hidden]{display:none}
-@media print{.route-bar,.lesson-rail,.rail-toggle,.no-print,.final-hero,.final-panel,.release-grid,.notice,.lesson-nav-footer{display:none!important}.page-shell{display:block;padding:0;max-width:none}.lesson-main{width:100%}#certificateArea{display:block!important}.certificate{margin:0 auto;break-inside:avoid}.certificate h2{margin-top:1rem}}
+@media print{.route-bar,.lesson-rail,.rail-toggle,.no-print,.final-hero,.final-panel:not(#certificate),.release-grid,.notice,.lesson-nav-footer,.storage-banner,#certificate>h2,#certificate>.small-note{display:none!important}#certificate{border:0;padding:0;margin:0;background:none}.page-shell{display:block;padding:0;max-width:none}.lesson-main{width:100%}#certificateArea{display:block!important}.certificate{margin:0 auto;break-inside:avoid;page-break-inside:avoid;max-width:none;padding:1.1rem 2.2rem;font-size:10.5pt;line-height:1.35}.certificate .seal{width:66px;height:66px;font-size:7pt}.certificate h2{margin:.5rem 0 .2rem!important;font-size:24pt}.certificate .name{margin:.45rem 0;font-size:18pt}.certificate .course-name{font-size:14pt;margin-top:.2rem}.certificate p{margin:.35rem auto}.certificate .certificate-note{margin-top:.7rem;font-size:8.5pt}.certificate h2{margin-top:1rem}}
+@page{size:letter landscape;margin:12mm}
 </style>
 </head>
 <body data-module-ids="cert-ack">
@@ -47,12 +49,12 @@
       <p>You've reached the final stage. This page checks the required learning activities across all eight modules. When every requirement is complete, you can generate your Certificate of Completion here—without submitting a portfolio or waiting for an individual review.</p>
     </section>
 
-    <div class="notice"><strong>What this certificate means:</strong> it recognizes completion of the required activities in this foundation course. It does not claim that PVA Academy has independently assessed your portfolio or workplace performance, and it is not a professional license or a guarantee of employment.</div>
+    <div class="notice"><strong>What this certificate means:</strong> it records that you completed this self-paced foundation course. Your progress is checked in your own browser, knowledge checks are not proctored, your identity is not verified, and no one reviews your portfolio. It is not a real estate license, a professional certification or accreditation, and it does not guarantee employment.</div>
 
     <section id="requirements" class="final-panel">
       <h2>Required learning progress</h2>
       <p>Complete the lesson sections, applied activities, practice artifacts, and knowledge checks in each module. Each knowledge check requires a score of at least 80%. You may review the explanations and retry a check as needed.</p>
-      <div class="release-progress" aria-label="Overall course progress"><span id="overallBar"></span></div>
+      <div class="release-progress" id="overallBarWrap" role="progressbar" aria-label="Overall course progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="overallBar"></span></div>
       <div id="moduleGrid" class="release-grid" aria-live="polite"></div>
       <div class="notice warning" id="storageWarning" hidden><strong>Browser storage is unavailable.</strong> Your course progress may not save. Use a standard browser window with site storage enabled before continuing.</div>
     </section>
@@ -62,7 +64,7 @@
       <p>Use the name you want printed on the certificate. Your progress and certificate are generated in this browser; this course does not send your name or work to PVA Academy.</p>
       <label class="field-label" for="learnerName">Name to print on certificate</label>
       <input class="final-input" type="text" id="learnerName" maxlength="120" autocomplete="name" placeholder="Enter your full name">
-      <div class="mark-done-row" style="margin-top:1rem"><input type="checkbox" id="certAck"><label for="certAck">I understand this is a Certificate of Completion for the course requirements, not an independent portfolio review or a professional license.</label></div>
+      <div class="mark-done-row" style="margin-top:1rem"><input type="checkbox" id="certAck"><label for="certAck">I understand this is a Certificate of Completion for a self-paced course. It is not proctored, does not verify my identity, does not include an individual portfolio review, and is not a professional license or credential.</label></div>
       <p class="eligibility" id="eligibility" aria-live="polite">Checking course progress…</p>
       <div class="final-actions no-print"><button class="final-btn primary" id="generateBtn" disabled>Generate certificate</button><button class="final-btn" id="refreshBtn" type="button">Refresh progress</button></div>
     </section>
@@ -70,8 +72,8 @@
     <section id="certificate" class="final-panel">
       <h2>Your Certificate of Completion</h2>
       <div id="certificateArea" hidden></div>
-      <div id="certificateActions" class="final-actions no-print" hidden><button class="final-btn primary" id="printBtn" type="button">Print / Save as PDF</button><button class="final-btn gold" id="svgBtn" type="button">Download certificate image</button></div>
-      <p class="small-note">The certificate is generated locally and can be printed or saved as a PDF. Browser-based completion checks are designed for a low-stakes learning certificate and are not tamper-proof verification.</p>
+      <div id="certificateActions" class="final-actions no-print" hidden><button class="final-btn primary" id="printBtn" type="button">Print / Save as PDF</button><button class="final-btn gold" id="svgBtn" type="button">Download certificate image (SVG)</button></div>
+      <p class="small-note">The certificate is generated in this browser and can be printed, saved as a PDF, or downloaded as an image. The screen, print/PDF and image versions carry the same wording. Browser-based completion checks are suitable for a low-stakes learning certificate; they are not tamper-proof and are not verification of identity or skills.</p>
     </section>
 
     <section id="backup" class="final-panel no-print">
@@ -86,27 +88,19 @@
 <script>
 (function(){
   'use strict';
-  var STORE_KEY='rsva:progress:v1';
-  var modules=[
-    {id:'module-1',name:'Module 1 · Understanding Real Estate Support Work',ids:['m1-welcome','m1-tags','m1-goal','m1-l1','m1-l2','m1-l3','m1-l4','m1-l5','m1-l6','m1-l7','m1-glossary','m1-applied','m1-quiz','m1-portfolio']},
-    {id:'module-2',name:'Module 2 · Real Estate Administrative Support',ids:['m2-goal','m2-l1','m2-l2','m2-l3','m2-l4','m2-l5','m2-l6','m2-l7','m2-l8','m2-l9','m2-l10','m2-applied','m2-quiz','m2-portfolio']},
-    {id:'module-3',name:'Module 3 · CRM & Lead Management',ids:['m3-goal','m3-l1','m3-l2','m3-l3','m3-l4','m3-l5','m3-l6','m3-l7','m3-l8','m3-l9','m3-applied','m3-quiz','m3-portfolio']},
-    {id:'module-4',name:'Module 4 · Listing Support',ids:['m4-welcome','m4-goal','m4-l1','m4-l2','m4-l3','m4-l4','m4-l5','m4-l6','m4-l7','m4-l8','m4-l9','m4-applied','m4-quiz','m4-portfolio','m4-qa-accuracy','m4-qa-completeness','m4-qa-consistency','m4-qa-formatting','m4-qa-assets','m4-qa-status','m4-qa-fh']},
-    {id:'module-5',name:'Module 5 · Real Estate Research',ids:['m5-welcome','m5-goal','m5-l1','m5-l2','m5-l3','m5-l4','m5-l5','m5-l6','m5-l7','m5-l8','m5-l9','m5-applied','m5-quiz','m5-portfolio','m5-qa-1','m5-qa-2','m5-qa-3','m5-qa-4','m5-qa-5','m5-qa-6','m5-qa-7','m5-qa-8']},
-    {id:'module-6',name:'Module 6 · Transaction Support',ids:['m6-welcome','m6-goal','m6-l1','m6-l2','m6-l3','m6-l4','m6-l5','m6-l6','m6-l7','m6-l8','m6-l9','m6-applied','m6-quiz','m6-portfolio']},
-    {id:'module-7',name:'Module 7 · Working With Real Estate Tools & Client Systems',ids:['m7-welcome','m7-goal','m7-l1','m7-l2','m7-l3','m7-l4','m7-l5','m7-l6','m7-l7','m7-l8','m7-l9','m7-applied','m7-quiz','m7-portfolio','m7-nslc-1','m7-nslc-2','m7-nslc-3','m7-nslc-4','m7-nslc-5','m7-nslc-6','m7-nslc-7','m7-nslc-8','m7-nslc-9','m7-nslc-10','m7-app-1','m7-app-2','m7-app-3','m7-app-4','m7-app-5','m7-app-6','m7-app-7','m7-app-8','m7-app-9']},
-    {id:'module-8',name:'Module 8 · Real Estate Support VA Simulation',ids:['m8-welcome','m8-goal','m8-s1','m8-s2','m8-s3','m8-s4','m8-s5','m8-s6','m8-s7','m8-s8','m8-s9','m8-s10','m8-sim','m8-quiz','m8-portfolio','m8-qa-1','m8-qa-2','m8-qa-3','m8-qa-4','m8-qa-5','m8-qa-6','m8-qa-7','m8-qa-8','m8-qa-9','m8-qa-10','m8-qa-11','m8-qa-12','m8-qa-13','m8-qa-14','m8-qa-15','m8-qa-16','m8-qa-17','m8-qa-18','m8-submit-1','m8-submit-2','m8-submit-3','m8-submit-4','m8-submit-5','m8-submit-6','m8-submit-7','m8-submit-8','m8-submit-9','m8-submit-10','m8-submit-11','m8-submit-12']}
-  ];
+  var STORE_KEY=RSVA.STORE_KEY;
+  var MODULE_NAMES={"module-1": "Module 1 · Understanding Real Estate Support Work", "module-2": "Module 2 · Real Estate Administrative Support", "module-3": "Module 3 · CRM & Lead Management", "module-4": "Module 4 · Listing Support", "module-5": "Module 5 · Real Estate Research", "module-6": "Module 6 · Transaction Support", "module-7": "Module 7 · Working With Real Estate Tools & Client Systems", "module-8": "Module 8 · Real Estate Support VA Simulation"};
+  var modules=Object.keys(MODULE_NAMES).map(function(id){return {id:id,name:MODULE_NAMES[id],ids:RSVA.COURSE_REQUIREMENTS[id]}});
   var $=function(id){return document.getElementById(id)};
   var state={store:{},storageOK:true};
   var finalManifest=modules.reduce(function(acc,m){return acc.concat(m.ids)},[]).concat(['final-review-complete']);
   RSVA.saveField('manifest:final-review',finalManifest);
   function readStore(){try{return JSON.parse(localStorage.getItem(STORE_KEY)||'{}')||{}}catch(e){state.storageOK=false;return {}}}
   function writeStore(){try{localStorage.setItem(STORE_KEY,JSON.stringify(state.store));state.storageOK=true;return true}catch(e){state.storageOK=false;return false}}
-  function complete(id){var rec=state.store[id];if(!rec||rec.complete!==true)return false;if(/-quiz$/.test(id)){var pass=state.store['quiz-pass:'+id];return !!(pass&&pass.value===true)}return true}
+  function complete(id){return RSVA.isCompleteIn(state.store,id)}
   function countDone(m){return m.ids.filter(complete).length}
   function allComplete(){return modules.every(function(m){return m.ids.every(complete)})&&$('certAck').checked&&$('learnerName').value.trim().length>0&&state.storageOK}
-  function render(){state.store=readStore();var grid=$('moduleGrid');grid.innerHTML='';var doneModules=0,doneItems=0,totalItems=0;
+  function render(){state.store=readStore();if(!RSVA.storageAvailable())state.storageOK=false;var grid=$('moduleGrid');grid.innerHTML='';var doneModules=0,doneItems=0,totalItems=0;
     modules.forEach(function(m){var done=countDone(m);var total=m.ids.length;totalItems+=total;doneItems+=done;if(done===total)doneModules++;
       var card=document.createElement('div');card.className='release-card';
       var h=document.createElement('h3');h.textContent=m.name;card.appendChild(h);
@@ -114,7 +108,7 @@
       var bar=document.createElement('div');bar.className='release-progress';var fill=document.createElement('span');fill.style.width=(total?Math.round(done/total*100):0)+'%';bar.appendChild(fill);card.appendChild(bar);
       var link=document.createElement('a');link.href='../'+m.id+'/';link.textContent=done===total?'Review module':'Continue module →';card.appendChild(link);grid.appendChild(card);
     });
-    $('overallProgress').textContent=doneModules+' / '+modules.length+' modules complete';$('overallBar').style.width=(totalItems?Math.round(doneItems/totalItems*100):0)+'%';
+    $('overallProgress').textContent=doneModules+' / '+modules.length+' modules complete';var overallPct=totalItems?Math.round(doneItems/totalItems*100):0;$('overallBar').style.width=overallPct+'%';$('overallBarWrap').setAttribute('aria-valuenow',String(overallPct));
     $('storageWarning').hidden=state.storageOK;
     var missing=[];modules.forEach(function(m){var n=m.ids.filter(function(id){return !complete(id)}).length;if(n)missing.push(m.name.replace(/^Module \d+ · /,'')+' ('+n+' remaining)')});
     var ok=allComplete();
@@ -131,8 +125,45 @@
   function escapeHTML(v){return String(v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
   function escapeXML(v){return escapeHTML(v)}
   function dateText(){return new Date().toLocaleDateString(undefined,{year:'numeric',month:'long',day:'numeric'})}
-  function renderCertificate(){if(!render())return false;var name=$('learnerName').value.trim();var date=dateText();$('certificateArea').innerHTML='<div class="certificate" id="printCertificate"><div class="seal">PVA<br>ACADEMY</div><h2>Certificate of Completion</h2><div>This certificate is awarded to</div><div class="name">'+escapeHTML(name)+'</div><div>for completing the required learning activities, practice exercises, and knowledge checks in</div><div class="course-name">Real Estate Support VA</div><div class="line"></div><p>Foundational learning in real estate administrative support, CRM and lead management, listing support, property research, transaction support, and client-system workflows.</p><p class="small">Completed '+escapeHTML(date)+'</p><p style="margin-top:1.5rem;font-weight:800;color:#234f3d">Probinsiyanong VA Academy</p><div class="small">Practical. Valuable. Authentic.</div><p class="certificate-note">This certificate recognizes course completion. It is not a professional license, employment guarantee, or independent assessment of workplace performance or portfolio competency.</p></div>';$('certificateArea').hidden=false;$('certificateActions').hidden=false;$('certificateArea').scrollIntoView({behavior:'smooth',block:'start'});return true}
-  function downloadSVG(){if(!renderCertificate())return;var name=$('learnerName').value.trim(),date=dateText(),font=name.length>38?28:name.length>28?36:46;var svg='<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1100" viewBox="0 0 1600 1100"><rect width="1600" height="1100" fill="#fffdf7"/><rect x="55" y="55" width="1490" height="990" rx="16" fill="none" stroke="#234f3d" stroke-width="10"/><rect x="75" y="75" width="1450" height="950" rx="12" fill="none" stroke="#d5a23a" stroke-width="3"/><circle cx="800" cy="185" r="62" fill="none" stroke="#d5a23a" stroke-width="6"/><text x="800" y="180" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#234f3d">PVA</text><text x="800" y="208" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" fill="#234f3d">ACADEMY</text><text x="800" y="315" text-anchor="middle" font-family="Georgia,serif" font-size="62" fill="#234f3d">Certificate of Completion</text><text x="800" y="390" text-anchor="middle" font-family="Arial,sans-serif" font-size="25" fill="#24302a">This certificate is awarded to</text><text x="800" y="470" text-anchor="middle" font-family="Georgia,serif" font-size="'+font+'" font-weight="700" fill="#234f3d">'+escapeXML(name)+'</text><text x="800" y="530" text-anchor="middle" font-family="Arial,sans-serif" font-size="23" fill="#24302a">for completing the required learning activities, practice exercises,</text><text x="800" y="568" text-anchor="middle" font-family="Arial,sans-serif" font-size="23" fill="#24302a">and knowledge checks in</text><text x="800" y="630" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="700" fill="#234f3d">Real Estate Support VA</text><line x1="470" y1="670" x2="1130" y2="670" stroke="#d9d2c4"/><text x="800" y="720" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" fill="#68736d">Completed '+escapeXML(date)+'</text><text x="800" y="790" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#234f3d">Probinsiyanong VA Academy</text><text x="800" y="825" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" fill="#68736d">Practical. Valuable. Authentic.</text><text x="800" y="900" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" fill="#68736d">Recognizes course completion; not a professional license, employment guarantee,</text><text x="800" y="928" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" fill="#68736d">or independent assessment of workplace performance or portfolio competency.</text></svg>';var blob=new Blob([svg],{type:'image/svg+xml;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Real_Estate_Support_VA_Certificate.svg';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url)},5000)}
+  // One wording source for the on-screen, print/PDF and SVG certificate.
+  var CERT={
+    title:'Certificate of Completion',
+    lead:'This certifies that',
+    body:'has completed the self-paced online course',
+    course:'Real Estate Support VA',
+    summary:'Foundational learning in real estate administrative support, CRM and lead management, listing support, property research, transaction support, and client-system workflows.',
+    basis:'Requirement: all required activities in Modules 1–8 marked complete and every knowledge check passed at 80% or higher.',
+    scope:'Self-paced completion recorded in the learner’s own browser. Knowledge checks were not proctored, the learner’s identity was not verified, and no individual portfolio review took place. This is not a real estate license, professional certification, or accreditation, and it does not guarantee employment.',
+    issuer:'Probinsiyanong VA Academy',
+    tagline:'Practical. Valuable. Authentic.'
+  };
+  function renderCertificate(){if(!render())return false;var name=$('learnerName').value.trim();var date=dateText();
+    $('certificateArea').innerHTML='<div class="certificate" id="printCertificate"><div class="seal">PVA<br>ACADEMY</div><h2>'+escapeHTML(CERT.title)+'</h2><div>'+escapeHTML(CERT.lead)+'</div><div class="name">'+escapeHTML(name)+'</div><div>'+escapeHTML(CERT.body)+'</div><div class="course-name">'+escapeHTML(CERT.course)+'</div><div class="line"></div><p>'+escapeHTML(CERT.summary)+'</p><p class="small">'+escapeHTML(CERT.basis)+'</p><p class="small">Completed '+escapeHTML(date)+'</p><p style="margin-top:1.5rem;font-weight:800;color:#234f3d">'+escapeHTML(CERT.issuer)+'</p><div class="small">'+escapeHTML(CERT.tagline)+'</div><p class="certificate-note">'+escapeHTML(CERT.scope)+'</p></div>';
+    $('certificateArea').hidden=false;$('certificateActions').hidden=false;$('certificateArea').scrollIntoView({behavior:'smooth',block:'start'});return true}
+  // Wrap text into lines of roughly maxChars for SVG <text> rows.
+  function wrapLines(text,maxChars){var words=String(text).split(/\s+/),lines=[],cur='';words.forEach(function(w){if((cur+' '+w).trim().length>maxChars&&cur){lines.push(cur);cur=w}else cur=(cur+' '+w).trim()});if(cur)lines.push(cur);return lines}
+  function svgLines(lines,y,step,attrs){return lines.map(function(l,i){return '<text x="800" y="'+(y+i*step)+'" text-anchor="middle" '+attrs+'>'+escapeXML(l)+'</text>'}).join('')}
+  function downloadSVG(){if(!renderCertificate())return;var name=$('learnerName').value.trim(),date=dateText();
+    // Fit the name inside the frame: shrink the font for long names and cap
+    // the rendered width so it can never run past the border.
+    var maxW=1300,font=Math.max(18,Math.min(46,Math.floor(maxW/(Math.max(name.length,1)*0.6))));
+    var estW=name.length*font*0.6,fit=estW>maxW?' textLength="'+maxW+'" lengthAdjust="spacingAndGlyphs"':'';
+    var A='font-family="Arial,sans-serif"';
+    var summary=wrapLines(CERT.summary,110),scope=wrapLines(CERT.scope,128);
+    var svg='<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1100" viewBox="0 0 1600 1100"><title>'+escapeXML(CERT.title+' — '+CERT.course)+'</title><rect width="1600" height="1100" fill="#fffdf7"/><rect x="55" y="55" width="1490" height="990" rx="16" fill="none" stroke="#234f3d" stroke-width="10"/><rect x="75" y="75" width="1450" height="950" rx="12" fill="none" stroke="#d5a23a" stroke-width="3"/><circle cx="800" cy="170" r="58" fill="none" stroke="#d5a23a" stroke-width="6"/><text x="800" y="166" text-anchor="middle" '+A+' font-size="22" font-weight="700" fill="#234f3d">PVA</text><text x="800" y="192" text-anchor="middle" '+A+' font-size="16" fill="#234f3d">ACADEMY</text>'
+      +'<text x="800" y="290" text-anchor="middle" font-family="Georgia,serif" font-size="60" fill="#234f3d">'+escapeXML(CERT.title)+'</text>'
+      +'<text x="800" y="352" text-anchor="middle" '+A+' font-size="25" fill="#24302a">'+escapeXML(CERT.lead)+'</text>'
+      +'<text x="800" y="428" text-anchor="middle" font-family="Georgia,serif" font-size="'+font+'" font-weight="700" fill="#234f3d"'+fit+'>'+escapeXML(name)+'</text>'
+      +'<text x="800" y="486" text-anchor="middle" '+A+' font-size="23" fill="#24302a">'+escapeXML(CERT.body)+'</text>'
+      +'<text x="800" y="545" text-anchor="middle" '+A+' font-size="36" font-weight="700" fill="#234f3d">'+escapeXML(CERT.course)+'</text>'
+      +'<line x1="470" y1="580" x2="1130" y2="580" stroke="#d9d2c4"/>'
+      +svgLines(summary,622,28,A+' font-size="19" fill="#24302a"')
+      +'<text x="800" y="'+(622+summary.length*28+12)+'" text-anchor="middle" '+A+' font-size="17" fill="#4f5a54">'+escapeXML(CERT.basis)+'</text>'
+      +'<text x="800" y="'+(622+summary.length*28+52)+'" text-anchor="middle" '+A+' font-size="20" fill="#4f5a54">Completed '+escapeXML(date)+'</text>'
+      +'<text x="800" y="830" text-anchor="middle" '+A+' font-size="22" font-weight="700" fill="#234f3d">'+escapeXML(CERT.issuer)+'</text><text x="800" y="862" text-anchor="middle" '+A+' font-size="17" fill="#4f5a54">'+escapeXML(CERT.tagline)+'</text>'
+      +svgLines(scope,915,26,A+' font-size="16" fill="#4f5a54"')
+      +'</svg>';
+    var blob=new Blob([svg],{type:'image/svg+xml;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Real_Estate_Support_VA_Certificate.svg';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url)},5000)}
   function exportBackup(){state.store=readStore();var data={version:1,course:'Real Estate Support VA Foundations',progress:state.store,note:'Progress is stored locally. This backup includes course progress and saved fields.'};var blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Real_Estate_Support_VA_Progress_Backup.json';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url)},5000)}
   function validateStore(candidate){if(!candidate||typeof candidate!=='object'||Array.isArray(candidate))return null;var out=Object.create(null);Object.keys(candidate).forEach(function(k){if(k.length>220||k==='__proto__'||k==='constructor'||k==='prototype')return;var v=candidate[k];if(!v||typeof v!=='object'||Array.isArray(v))return;var item={};if(typeof v.complete==='boolean')item.complete=v.complete;if(Object.prototype.hasOwnProperty.call(v,'value')){var val=v.value;if(typeof val==='string')item.value=val.slice(0,20000);else if(typeof val==='boolean'||typeof val==='number')item.value=val;else if(val&&typeof val==='object'&&!Array.isArray(val))item.value=val;}if(Number.isFinite(v.ts))item.ts=v.ts;if(Object.keys(item).length)out[k]=item});return out}
   function importBackup(file){var reader=new FileReader();reader.onload=function(){try{var data=JSON.parse(String(reader.result||''));if(!data||data.course!=='Real Estate Support VA Foundations'||data.version!==1)throw new Error('Invalid backup');var clean=validateStore(data.progress);if(!clean)throw new Error('Invalid progress');state.store=clean;if(!writeStore())throw new Error('Storage unavailable');render();alert('Progress backup restored. Refresh the page if a module is already open so it can reload the restored progress.')}catch(e){alert('That backup could not be restored. Choose a valid Real Estate Support VA progress backup.')}};reader.readAsText(file)}

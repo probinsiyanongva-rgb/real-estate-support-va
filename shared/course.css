@@ -11,15 +11,15 @@
   --paper-dim: #F1EDE4;
   --card: #FFFDF8;
   --ink: #24302A;
-  --ink-soft: #68736D;
-  --ink-faint: #68736D;
+  --ink-soft: #58625C;   /* darkened from #68736D for WCAG AA (5.6:1 on paper) */
+  --ink-faint: #58625C;
   --line: #D9D2C4;
   --line-strong: #C8C0B0;
   --ledger: #234F3D;
   --ledger-dark: #234F3D;
   --ledger-tint: #EDF3EE;
   --brass: #D5A23A;
-  --brass-dark: #A67A20;
+  --brass-dark: #7A5710;  /* text-safe gold (AA on paper and as button hover) */
   --brass-tint: #F5E3B5;
 
   /* ACT / CLARIFY / VERIFY / ESCALATE — functional, recurring throughout */
@@ -255,8 +255,8 @@ th{ background: var(--paper-dim); font-family: var(--font-head); font-weight:600
 .btn-primary:hover{ background: var(--ledger-dark); }
 .btn-secondary{ background: transparent; color: var(--ledger); border-color: var(--ledger); }
 .btn-secondary:hover{ background: var(--ledger-tint); }
-.btn-brass{ background: var(--brass); color:#fff; }
-.btn-brass:hover{ background: var(--brass-dark); }
+.btn-brass{ background: var(--brass); color: var(--ink); }
+.btn-brass:hover{ background: var(--brass-dark); color:#fff; }
 .btn[disabled]{ opacity:.45; cursor:not-allowed; }
 .btn-row{ display:flex; gap:.75rem; flex-wrap:wrap; margin-top:1.2rem; }
 
@@ -398,3 +398,16 @@ textarea{ min-height: 90px; resize: vertical; }
 .module-row,.card,.callout,.before-start{border-radius:14px;}
 
 .small-note{font-size:.88rem;color:var(--ink-soft);}
+
+/* Release-candidate QA fixes */
+/* Wide practice tables scroll inside their own box on small screens
+   instead of pushing the whole page sideways. */
+@media (max-width: 760px){
+  .lesson-main table{ display:block; max-width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch; }
+  .tag{ white-space:normal; max-width:100%; overflow-wrap:anywhere; }
+}
+.storage-banner{ background:#fff3e8; border:1px solid #e6c8a9; color:#5e3d22; border-radius:12px; padding:.9rem 1rem; margin:0 0 1.2rem; font-size:.95rem; }
+.practice-hint{ margin:.4rem 0 0; padding:.55rem .8rem; border-radius:10px; background:#fbf0e8; border:1px solid #ead0c1; color:#5e3d22; font-size:.9rem; font-weight:600; }
+.practice-hint[hidden]{ display:none; }
+.mark-done-row input.auto-status:disabled + label{ color: var(--ink-soft); cursor:default; }
+.mark-done-row input.auto-status:disabled{ cursor:default; }
