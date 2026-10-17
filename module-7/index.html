@@ -6,7 +6,7 @@
 <title>Module 7: Working With Real Estate Tools &amp; Client Systems — Real Estate Support VA</title>
 <link rel="stylesheet" href="../shared/course.css">
 </head>
-<body data-module-ids="m7-welcome,m7-goal,m7-l1,m7-l2,m7-l3,m7-l4,m7-l5,m7-l6,m7-l7,m7-l8,m7-l9,m7-applied,m7-quiz,m7-portfolio">
+<body data-module-ids="m7-welcome,m7-goal,m7-l1,m7-l2,m7-l3,m7-l4,m7-l5,m7-l6,m7-l7,m7-l8,m7-l9,m7-applied,m7-quiz,m7-portfolio,m7-nslc-1,m7-nslc-2,m7-nslc-3,m7-nslc-4,m7-nslc-5,m7-nslc-6,m7-nslc-7,m7-nslc-8,m7-nslc-9,m7-nslc-10,m7-app-1,m7-app-2,m7-app-3,m7-app-4,m7-app-5,m7-app-6,m7-app-7,m7-app-8,m7-app-9">
 
 <div class="route-bar">
   <a class="home-btn" href="../index.html">🏠 <span>Home</span></a>
@@ -39,7 +39,7 @@
       <ol>
         <li><a href="#applied" data-progress-id="m7-applied"><span class="rail-check"></span>Applied Activity</a></li>
         <li><a href="#quiz" data-progress-id="m7-quiz"><span class="rail-check"></span>Knowledge Check</a></li>
-        <li><a href="#portfolio" data-progress-id="m7-portfolio"><span class="rail-check"></span>Portfolio Evidence</a></li>
+        <li><a href="#portfolio" data-progress-id="m7-portfolio"><span class="rail-check"></span>Practice Artifact</a></li>
         <li><a href="#about">Assessment focus &amp; boundaries</a></li>
         <li><a href="#complete">Completion standard</a></li>
       </ol>
@@ -503,7 +503,7 @@
     <section id="quiz">
       <h2>Knowledge Check</h2>
       <p>10 questions. You can retry as many times as you like.</p>
-      <div class="card" data-quiz="m7-quiz">
+      <div class="card" data-quiz="m7-quiz" data-pass-percent="80">
         <div class="quiz-progress"></div>
         <div class="quiz-stage" id="m7-quiz-stage"></div>
         <div class="quiz-nav" style="display:flex;gap:.7rem;margin-top:1rem">
@@ -511,7 +511,8 @@
           <button class="btn btn-primary" data-quiz-next type="button">Next →</button>
           <button class="btn btn-brass" data-quiz-submit type="button" style="display:none">See results</button>
         </div>
-        <div class="quiz-result" style="display:none"><span class="quiz-result-badge"></span><ul class="quiz-summary-list"></ul><button class="btn btn-secondary" data-quiz-retry type="button">Retry quiz</button></div>
+        <div class="quiz-result" style="display:none"><span class="quiz-result-badge"></span>
+          <p class="quiz-pass-status" aria-live="polite"></p><ul class="quiz-summary-list"></ul><button class="btn btn-secondary" data-quiz-retry type="button">Retry quiz</button></div>
       </div>
       <div class="mark-done-row"><input type="checkbox" id="cb-quiz" data-complete-id="m7-quiz"><label for="cb-quiz">I've completed the knowledge check</label></div>
     </section>
@@ -519,7 +520,7 @@
     <hr class="divider">
 
     <section id="portfolio">
-      <h2>Portfolio Evidence</h2>
+      <h2>Practice Artifact for Your Portfolio</h2>
       <p>Module 7 consolidates its portfolio work into a single artifact.</p>
 
       <div class="tag tag-portfolio" style="margin-bottom:.5rem">PORTFOLIO EVIDENCE</div>
@@ -533,7 +534,7 @@
       <h3 style="margin-top:1.6rem">Running Exception &amp; Escalation Log</h3>
       <p>Continue using the single course-wide log introduced in Module 1 — do not create a separate Module 7 escalation log. Possible entries: missing SOP instruction, unclear field meaning, insufficient authority for a requested change, conflicting Source of Truth, unexpected system behavior, permission issue, unclear responsibility.</p>
 
-      <div class="mark-done-row"><input type="checkbox" id="cb-portfolio" data-complete-id="m7-portfolio"><label for="cb-portfolio">Mark Module 7 portfolio evidence started</label></div>
+      <div class="mark-done-row"><input type="checkbox" id="cb-portfolio" data-complete-id="m7-portfolio"><label for="cb-portfolio">Mark Module 7 practice artifact complete</label></div>
     </section>
 
     <hr class="divider">
@@ -543,7 +544,7 @@
       <h2>Quick Glossary Update</h2>
       <p>Continue building the Real Estate Support VA Quick Glossary introduced in Module 1. Consider adding terms introduced in this module:</p>
       <ul class="glossary-list" id="glossary-list"></ul>
-      <div class="callout"><p style="margin:0">Where a term or process may vary by system, state, brokerage, or client, note that variation. The Quick Glossary remains a required learning artifact, but it is <strong>not part of the certification portfolio</strong>.</p></div>
+      <div class="callout"><p style="margin:0">Where a term or process may vary by system, state, brokerage, or client, note that variation. The Quick Glossary remains a required learning artifact, but it is <strong>not part of the future portfolio</strong>.</p></div>
     </section>
 
     <hr class="divider">
@@ -579,7 +580,7 @@
 <script src="../shared/course.js"></script>
 <script>
 (function () {
-  RSVA.saveField("manifest:module-7", ["m7-welcome","m7-goal","m7-l1","m7-l2","m7-l3","m7-l4","m7-l5","m7-l6","m7-l7","m7-l8","m7-l9","m7-applied","m7-quiz","m7-portfolio"]);
+  RSVA.saveField("manifest:module-7", ["m7-welcome","m7-goal","m7-l1","m7-l2","m7-l3","m7-l4","m7-l5","m7-l6","m7-l7","m7-l8","m7-l9","m7-applied","m7-quiz","m7-portfolio","m7-nslc-1","m7-nslc-2","m7-nslc-3","m7-nslc-4","m7-nslc-5","m7-nslc-6","m7-nslc-7","m7-nslc-8","m7-nslc-9","m7-nslc-10","m7-app-1","m7-app-2","m7-app-3","m7-app-4","m7-app-5","m7-app-6","m7-app-7","m7-app-8","m7-app-9"]);
 
   function buildTable(bodyId, colCount, rowCount, prefix) {
     var body = document.getElementById(bodyId);

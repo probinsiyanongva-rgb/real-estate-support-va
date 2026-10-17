@@ -39,7 +39,7 @@
       <ol>
         <li><a href="#applied" data-progress-id="m3-applied"><span class="rail-check"></span>Applied Activity</a></li>
         <li><a href="#quiz" data-progress-id="m3-quiz"><span class="rail-check"></span>Knowledge Check</a></li>
-        <li><a href="#portfolio" data-progress-id="m3-portfolio"><span class="rail-check"></span>Portfolio Evidence</a></li>
+        <li><a href="#portfolio" data-progress-id="m3-portfolio"><span class="rail-check"></span>Practice Artifact</a></li>
         <li><a href="#about">Assessment focus &amp; boundaries</a></li>
         <li><a href="#complete">Completion standard</a></li>
       </ol>
@@ -463,7 +463,7 @@
     <section id="quiz">
       <h2>Knowledge Check</h2>
       <p>10 questions — testing judgment and application, not memorization. You can retry as many times as you like.</p>
-      <div class="card" data-quiz="m3-quiz">
+      <div class="card" data-quiz="m3-quiz" data-pass-percent="80">
         <div class="quiz-progress"></div>
         <div class="quiz-stage" id="m3-quiz-stage"></div>
         <div class="quiz-nav" style="display:flex;gap:.7rem;margin-top:1rem">
@@ -471,7 +471,8 @@
           <button class="btn btn-primary" data-quiz-next type="button">Next →</button>
           <button class="btn btn-brass" data-quiz-submit type="button" style="display:none">See results</button>
         </div>
-        <div class="quiz-result" style="display:none"><span class="quiz-result-badge"></span><ul class="quiz-summary-list"></ul><button class="btn btn-secondary" data-quiz-retry type="button">Retry quiz</button></div>
+        <div class="quiz-result" style="display:none"><span class="quiz-result-badge"></span>
+          <p class="quiz-pass-status" aria-live="polite"></p><ul class="quiz-summary-list"></ul><button class="btn btn-secondary" data-quiz-retry type="button">Retry quiz</button></div>
       </div>
       <div class="mark-done-row"><input type="checkbox" id="cb-quiz" data-complete-id="m3-quiz"><label for="cb-quiz">I've completed the knowledge check</label></div>
     </section>
@@ -479,7 +480,7 @@
     <hr class="divider">
 
     <section id="portfolio">
-      <h2>Portfolio Evidence</h2>
+      <h2>Practice Artifact for Your Portfolio</h2>
       <p>This module contributes to your <strong>CRM &amp; Lead Management Tracker</strong> portfolio competency.</p>
 
       <div class="tag tag-portfolio" style="margin-bottom:.5rem">PORTFOLIO EVIDENCE</div>
@@ -510,7 +511,7 @@
         <div class="field"><label for="m3-ssr-issues">Issues / Escalations</label><textarea id="m3-ssr-issues" data-save-id="m3-ssr-issues" style="min-height:60px"></textarea></div>
       </div>
 
-      <div class="mark-done-row"><input type="checkbox" id="cb-portfolio" data-complete-id="m3-portfolio"><label for="cb-portfolio">Mark Module 3 portfolio evidence started</label></div>
+      <div class="mark-done-row"><input type="checkbox" id="cb-portfolio" data-complete-id="m3-portfolio"><label for="cb-portfolio">Mark Module 3 practice artifact complete</label></div>
     </section>
 
     <hr class="divider">
@@ -520,7 +521,7 @@
       <h2>Quick Glossary Update</h2>
       <p>Continue building your Real Estate Support VA Quick Glossary. Add the important terms introduced in this module:</p>
       <ul class="glossary-list" id="glossary-list"></ul>
-      <div class="callout"><p style="margin:0"><strong>The glossary is a required learning artifact, but it is not part of the certification competency review.</strong></p></div>
+      <div class="callout"><p style="margin:0"><strong>The glossary is a required learning artifact for this course. Keep it as a personal reference and include it in a future portfolio if useful; no submission or individual review is required.</strong></p></div>
     </section>
 
     <hr class="divider">

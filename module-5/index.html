@@ -6,7 +6,7 @@
 <title>Module 5: Real Estate Research — Real Estate Support VA</title>
 <link rel="stylesheet" href="../shared/course.css">
 </head>
-<body data-module-ids="m5-welcome,m5-goal,m5-l1,m5-l2,m5-l3,m5-l4,m5-l5,m5-l6,m5-l7,m5-l8,m5-l9,m5-applied,m5-quiz,m5-portfolio">
+<body data-module-ids="m5-welcome,m5-goal,m5-l1,m5-l2,m5-l3,m5-l4,m5-l5,m5-l6,m5-l7,m5-l8,m5-l9,m5-applied,m5-quiz,m5-portfolio,m5-qa-1,m5-qa-2,m5-qa-3,m5-qa-4,m5-qa-5,m5-qa-6,m5-qa-7,m5-qa-8">
 
 <div class="route-bar">
   <a class="home-btn" href="../index.html">🏠 <span>Home</span></a>
@@ -39,7 +39,7 @@
       <ol>
         <li><a href="#applied" data-progress-id="m5-applied"><span class="rail-check"></span>Applied Activity</a></li>
         <li><a href="#quiz" data-progress-id="m5-quiz"><span class="rail-check"></span>Knowledge Check</a></li>
-        <li><a href="#portfolio" data-progress-id="m5-portfolio"><span class="rail-check"></span>Portfolio Evidence</a></li>
+        <li><a href="#portfolio" data-progress-id="m5-portfolio"><span class="rail-check"></span>Practice Artifact</a></li>
         <li><a href="#about">Assessment focus &amp; boundaries</a></li>
         <li><a href="#complete">Completion standard</a></li>
       </ol>
@@ -262,7 +262,7 @@
       <div class="card card-do">
         <div class="eyebrow">DO <span class="tag tag-portfolio" style="margin-left:.4em">PORTFOLIO EVIDENCE</span></div>
         <h4>Build a Subject Property Profile</h4>
-        <p>Build one subject property profile using a fictional research packet, including at least eight property fields, source for each field, research date, and notes or limitations. Retain this work as part of your Property Research Report portfolio evidence.</p>
+        <p>Build one subject property profile using a fictional research packet, including at least eight property fields, source for each field, research date, and notes or limitations. Keep this work as a practice artifact for your own reference or a future portfolio.</p>
         <table><thead><tr><th>Field</th><th>Information</th><th>Source</th><th>Date Checked</th><th>Notes</th></tr></thead><tbody id="spp-body-l4"></tbody></table>
       </div>
 
@@ -278,7 +278,8 @@
       <h3>Factual Reporting</h3>
       <p>Compare "A grocery store is approximately 1.8 miles from the property by driving route" (a research finding) with "The property is in a very convenient neighborhood" (an interpretation). The second statement may require a professional judgment that the VA should not independently make.</p>
       <h3>School Information</h3>
-      <p>Appropriate research may include school name, approximate distance, location, and source. Avoid independently judging school quality, school reputation, whether the school is "good," or whether the area is "best for families." Those are not simple location facts.</p>
+      <p>Depending on the client’s request, authorized research may include school name, location, approximate distance, and objective information from a stated source. If a client specifically requests school ratings or other published data, record the source, date, and metric rather than turning it into your own recommendation. Avoid unsupported judgments such as whether a school is “good” or an area is “best for families,” and do not steer people toward or away from an area based on protected characteristics.</p>
+      <p class="small-note">Fair Housing is a legal area and guidance can change. This course teaches awareness and role boundaries, not legal conclusions. When a listing or research request raises a concern, follow the client’s current process and escalate to the appropriate professional. Optional official reference: <a href="https://www.hud.gov/stat/fheo/rights-obligations" target="_blank" rel="noopener noreferrer">HUD Fair Housing: Rights and Obligations</a>.</p>
       <h3>Neighborhood Information</h3>
       <p>You may report observable information such as nearby roads, services, businesses, parks, transportation points, and public facilities. Keep the language factual.</p>
       <h3>"Nearest" Can Be Ambiguous</h3>
@@ -314,7 +315,7 @@
       <div class="card card-do">
         <div class="eyebrow">DO <span class="tag tag-portfolio" style="margin-left:.4em">PORTFOLIO EVIDENCE</span></div>
         <h4>Identify Two Potential Comparables</h4>
-        <p>Using a fictional subject property and a research set: apply the supplied criteria, identify 2 potential comparable properties, record the comparison fields, record each source, record the research date, label each property <strong>Potential Comparable</strong>, document any information that could not be verified, and explain why any obvious candidate was excluded. Retain this work as part of your Property Research Report portfolio evidence.</p>
+        <p>Using a fictional subject property and a research set: apply the supplied criteria, identify 2 potential comparable properties, record the comparison fields, record each source, record the research date, label each property <strong>Potential Comparable</strong>, document any information that could not be verified, and explain why any obvious candidate was excluded. Keep this work as a practice artifact for your own reference or a future portfolio.</p>
         <table><thead><tr><th>Property</th><th>Distance</th><th>Type</th><th>Beds</th><th>Sq Ft</th><th>Source</th></tr></thead><tbody id="comp-body-l6"></tbody></table>
       </div>
 
@@ -520,7 +521,7 @@
     <section id="quiz">
       <h2>Knowledge Check</h2>
       <p>10 questions. You can retry as many times as you like.</p>
-      <div class="card" data-quiz="m5-quiz">
+      <div class="card" data-quiz="m5-quiz" data-pass-percent="80">
         <div class="quiz-progress"></div>
         <div class="quiz-stage" id="m5-quiz-stage"></div>
         <div class="quiz-nav" style="display:flex;gap:.7rem;margin-top:1rem">
@@ -528,7 +529,8 @@
           <button class="btn btn-primary" data-quiz-next type="button">Next →</button>
           <button class="btn btn-brass" data-quiz-submit type="button" style="display:none">See results</button>
         </div>
-        <div class="quiz-result" style="display:none"><span class="quiz-result-badge"></span><ul class="quiz-summary-list"></ul><button class="btn btn-secondary" data-quiz-retry type="button">Retry quiz</button></div>
+        <div class="quiz-result" style="display:none"><span class="quiz-result-badge"></span>
+          <p class="quiz-pass-status" aria-live="polite"></p><ul class="quiz-summary-list"></ul><button class="btn btn-secondary" data-quiz-retry type="button">Retry quiz</button></div>
       </div>
       <div class="mark-done-row"><input type="checkbox" id="cb-quiz" data-complete-id="m5-quiz"><label for="cb-quiz">I've completed the knowledge check</label></div>
     </section>
@@ -536,7 +538,7 @@
     <hr class="divider">
 
     <section id="portfolio">
-      <h2>Portfolio Evidence</h2>
+      <h2>Practice Artifact for Your Portfolio</h2>
 
       <div class="tag tag-portfolio" style="margin-bottom:.5rem">PORTFOLIO EVIDENCE</div>
       <h3 style="margin-top:0">Research Brief, Subject Property Profile &amp; Location Research Summary</h3>
@@ -560,7 +562,7 @@
 
       <p style="margin-top:1.4rem">Your <strong>Property Research Report</strong> should bring together the strongest evidence from this module. The goal is not the longest possible report — the goal is a report that is useful, traceable, accurate, and easy for another person to review.</p>
 
-      <div class="mark-done-row"><input type="checkbox" id="cb-portfolio" data-complete-id="m5-portfolio"><label for="cb-portfolio">Mark Module 5 portfolio evidence started</label></div>
+      <div class="mark-done-row"><input type="checkbox" id="cb-portfolio" data-complete-id="m5-portfolio"><label for="cb-portfolio">Mark Module 5 practice artifact complete</label></div>
     </section>
 
     <hr class="divider">
@@ -570,7 +572,7 @@
       <h2>Quick Glossary Update</h2>
       <p>Continue building the Real Estate Support VA Quick Glossary introduced in Module 1. Consider adding terms introduced in this module:</p>
       <ul class="glossary-list" id="glossary-list"></ul>
-      <div class="callout"><p style="margin:0">Where a term or process may vary by state, brokerage, market, or system, note that variation. The Quick Glossary remains a required learning artifact, but it is <strong>not part of the certification portfolio</strong>.</p></div>
+      <div class="callout"><p style="margin:0">Where a term or process may vary by state, brokerage, market, or system, note that variation. The Quick Glossary remains a required learning artifact, but it is <strong>not part of the future portfolio</strong>.</p></div>
     </section>
 
     <hr class="divider">
@@ -608,7 +610,7 @@
 <script src="../shared/course.js"></script>
 <script>
 (function () {
-  RSVA.saveField("manifest:module-5", ["m5-welcome","m5-goal","m5-l1","m5-l2","m5-l3","m5-l4","m5-l5","m5-l6","m5-l7","m5-l8","m5-l9","m5-applied","m5-quiz","m5-portfolio"]);
+  RSVA.saveField("manifest:module-5", ["m5-welcome","m5-goal","m5-l1","m5-l2","m5-l3","m5-l4","m5-l5","m5-l6","m5-l7","m5-l8","m5-l9","m5-applied","m5-quiz","m5-portfolio","m5-qa-1","m5-qa-2","m5-qa-3","m5-qa-4","m5-qa-5","m5-qa-6","m5-qa-7","m5-qa-8"]);
 
   function makeRows(bodyId, cols, count, prefix) {
     var body = document.getElementById(bodyId);

@@ -44,7 +44,7 @@
       <ol>
         <li><a href="#applied" data-progress-id="m2-applied"><span class="rail-check"></span>Applied Activity</a></li>
         <li><a href="#quiz" data-progress-id="m2-quiz"><span class="rail-check"></span>Knowledge Check</a></li>
-        <li><a href="#portfolio" data-progress-id="m2-portfolio"><span class="rail-check"></span>Portfolio Evidence</a></li>
+        <li><a href="#portfolio" data-progress-id="m2-portfolio"><span class="rail-check"></span>Practice Artifact</a></li>
         <li><a href="#about">Assessment focus &amp; boundaries</a></li>
         <li><a href="#complete">Completion standard</a></li>
       </ol>
@@ -617,7 +617,7 @@
       <div class="card">
         <div class="eyebrow"><span class="tag tag-portfolio">PORTFOLIO EVIDENCE</span></div>
         <h4>PROVE: Status Reporting</h4>
-        <p>Your completed template and sample report become part of your certification portfolio. This exact template reappears in Modules 3–8 — you're building something you'll keep using, not a one-off.</p>
+        <p>Your completed template and sample report become part of your future portfolio. This exact template reappears in Modules 3–8 — you're building something you'll keep using, not a one-off.</p>
         <div class="field"><label for="ssr-completed">1. Completed</label><textarea id="ssr-completed" data-save-id="m2-ssr-completed" style="min-height:70px"></textarea></div>
         <div class="field"><label for="ssr-pending">2. Pending</label><textarea id="ssr-pending" data-save-id="m2-ssr-pending" style="min-height:70px"></textarea></div>
         <div class="field"><label for="ssr-followup">3. Follow-up</label><textarea id="ssr-followup" data-save-id="m2-ssr-followup" style="min-height:70px"></textarea></div>
@@ -656,7 +656,7 @@
     <section id="quiz">
       <h2>Knowledge Check</h2>
       <p>10 questions — testing judgment and application rather than memorization. You can retry as many times as you like.</p>
-      <div class="card" data-quiz="m2-quiz">
+      <div class="card" data-quiz="m2-quiz" data-pass-percent="80">
         <div class="quiz-progress"></div>
         <div class="quiz-stage" id="m2-quiz-stage"></div>
         <div class="quiz-nav" style="display:flex;gap:.7rem;margin-top:1rem">
@@ -666,6 +666,7 @@
         </div>
         <div class="quiz-result" style="display:none">
           <span class="quiz-result-badge"></span>
+          <p class="quiz-pass-status" aria-live="polite"></p>
           <ul class="quiz-summary-list"></ul>
           <button class="btn btn-secondary" data-quiz-retry type="button">Retry quiz</button>
         </div>
@@ -676,7 +677,7 @@
     <hr class="divider">
 
     <section id="portfolio">
-      <h2>Portfolio Evidence</h2>
+      <h2>Practice Artifact for Your Portfolio</h2>
       <p>This module contributes the first major evidence for the <strong>Administrative Support</strong> competency.</p>
 
       <div class="tag tag-portfolio" style="margin-bottom:.5rem">PORTFOLIO EVIDENCE</div>
@@ -691,7 +692,7 @@
 
       <div class="callout"><p style="margin:0">Your Running Exception &amp; Escalation Log from Module 1 keeps growing — add anything from this module's clarify/verify/escalate moments to it (the log lives in Module 1 and will resurface as capstone evidence in Module 8).</p></div>
 
-      <div class="mark-done-row"><input type="checkbox" id="cb-portfolio" data-complete-id="m2-portfolio"><label for="cb-portfolio">Mark Module 2 portfolio evidence started</label></div>
+      <div class="mark-done-row"><input type="checkbox" id="cb-portfolio" data-complete-id="m2-portfolio"><label for="cb-portfolio">Mark Module 2 practice artifact complete</label></div>
     </section>
 
     <hr class="divider">

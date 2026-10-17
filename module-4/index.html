@@ -6,7 +6,7 @@
 <title>Module 4: Listing Support — Real Estate Support VA</title>
 <link rel="stylesheet" href="../shared/course.css">
 </head>
-<body data-module-ids="m4-welcome,m4-goal,m4-l1,m4-l2,m4-l3,m4-l4,m4-l5,m4-l6,m4-l7,m4-l8,m4-l9,m4-applied,m4-quiz,m4-portfolio">
+<body data-module-ids="m4-welcome,m4-goal,m4-l1,m4-l2,m4-l3,m4-l4,m4-l5,m4-l6,m4-l7,m4-l8,m4-l9,m4-applied,m4-quiz,m4-portfolio,m4-qa-accuracy,m4-qa-completeness,m4-qa-consistency,m4-qa-formatting,m4-qa-assets,m4-qa-status,m4-qa-fh">
 
 <div class="route-bar">
   <a class="home-btn" href="../index.html">🏠 <span>Home</span></a>
@@ -39,7 +39,7 @@
       <ol>
         <li><a href="#applied" data-progress-id="m4-applied"><span class="rail-check"></span>Applied Activity</a></li>
         <li><a href="#quiz" data-progress-id="m4-quiz"><span class="rail-check"></span>Knowledge Check</a></li>
-        <li><a href="#portfolio" data-progress-id="m4-portfolio"><span class="rail-check"></span>Portfolio Evidence</a></li>
+        <li><a href="#portfolio" data-progress-id="m4-portfolio"><span class="rail-check"></span>Practice Artifact</a></li>
         <li><a href="#about">Assessment focus &amp; boundaries</a></li>
         <li><a href="#complete">Completion standard</a></li>
       </ol>
@@ -317,6 +317,7 @@
       <h3>Example</h3>
       <p>Consider: "A wonderful home for young families." The issue is not whether the VA personally likes the phrase — the issue is that the wording refers to a particular family status. A support VA should recognize this as language that may require review.</p>
       <p>Another example: "Perfect for a religious family." Again, this refers to a characteristic that should not be used to express a preference for who should live in the property. The appropriate response is to flag the phrase according to the client's process rather than independently deciding the legal outcome.</p>
+      <p class="small-note">A phrase flagged for review is not, by itself, a legal determination. Context and applicable requirements matter. This lesson is an awareness exercise, not legal advice. Follow the client’s current policy and escalate uncertain cases to the appropriate professional. Optional official reference: <a href="https://www.hud.gov/stat/fheo/rights-obligations" target="_blank" rel="noopener noreferrer">HUD Fair Housing: Rights and Obligations</a>.</p>
 
       <h3>Add Fair Housing to QA</h3>
       <div class="callout"><p style="margin:0"><strong>Fair Housing language screening completed</strong> — belongs on every Listing QA Checklist, so the check is part of the normal workflow instead of something remembered only when a problem appears.</p></div>
@@ -461,7 +462,7 @@
     <section id="quiz">
       <h2>Knowledge Check</h2>
       <p>10 questions. You can retry as many times as you like.</p>
-      <div class="card" data-quiz="m4-quiz">
+      <div class="card" data-quiz="m4-quiz" data-pass-percent="80">
         <div class="quiz-progress"></div>
         <div class="quiz-stage" id="m4-quiz-stage"></div>
         <div class="quiz-nav" style="display:flex;gap:.7rem;margin-top:1rem">
@@ -469,7 +470,8 @@
           <button class="btn btn-primary" data-quiz-next type="button">Next →</button>
           <button class="btn btn-brass" data-quiz-submit type="button" style="display:none">See results</button>
         </div>
-        <div class="quiz-result" style="display:none"><span class="quiz-result-badge"></span><ul class="quiz-summary-list"></ul><button class="btn btn-secondary" data-quiz-retry type="button">Retry quiz</button></div>
+        <div class="quiz-result" style="display:none"><span class="quiz-result-badge"></span>
+          <p class="quiz-pass-status" aria-live="polite"></p><ul class="quiz-summary-list"></ul><button class="btn btn-secondary" data-quiz-retry type="button">Retry quiz</button></div>
       </div>
       <div class="mark-done-row"><input type="checkbox" id="cb-quiz" data-complete-id="m4-quiz"><label for="cb-quiz">I've completed the knowledge check</label></div>
     </section>
@@ -477,7 +479,7 @@
     <hr class="divider">
 
     <section id="portfolio">
-      <h2>Portfolio Evidence</h2>
+      <h2>Practice Artifact for Your Portfolio</h2>
 
       <div class="tag tag-portfolio" style="margin-bottom:.5rem">PORTFOLIO EVIDENCE</div>
       <h3 style="margin-top:0">Listing Management Workbook</h3>
@@ -504,7 +506,7 @@
 
       <p style="margin-top:1.4rem">Your <strong>Listing Management Workbook</strong> should bring together the strongest evidence from this module — you do not need to submit every practice exercise. The goal is to submit selected work that best demonstrates the competency.</p>
 
-      <div class="mark-done-row"><input type="checkbox" id="cb-portfolio" data-complete-id="m4-portfolio"><label for="cb-portfolio">Mark Module 4 portfolio evidence started</label></div>
+      <div class="mark-done-row"><input type="checkbox" id="cb-portfolio" data-complete-id="m4-portfolio"><label for="cb-portfolio">Mark Module 4 practice artifact complete</label></div>
     </section>
 
     <hr class="divider">
@@ -514,7 +516,7 @@
       <h2>Quick Glossary Update</h2>
       <p>Continue building the Real Estate Support VA Quick Glossary introduced in Module 1. Consider adding terms introduced in this module:</p>
       <ul class="glossary-list" id="glossary-list"></ul>
-      <div class="callout"><p style="margin:0">Where a term or process may vary by state, brokerage, or system, note that variation. The Quick Glossary remains a required learning artifact, but it is <strong>not part of the certification portfolio</strong>.</p></div>
+      <div class="callout"><p style="margin:0">Where a term or process may vary by state, brokerage, or system, note that variation. The Quick Glossary remains a required learning artifact, but it is <strong>not part of the future portfolio</strong>.</p></div>
     </section>
 
     <hr class="divider">
@@ -551,7 +553,7 @@
 <script src="../shared/course.js"></script>
 <script>
 (function () {
-  RSVA.saveField("manifest:module-4", ["m4-welcome","m4-goal","m4-l1","m4-l2","m4-l3","m4-l4","m4-l5","m4-l6","m4-l7","m4-l8","m4-l9","m4-applied","m4-quiz","m4-portfolio"]);
+  RSVA.saveField("manifest:module-4", ["m4-welcome","m4-goal","m4-l1","m4-l2","m4-l3","m4-l4","m4-l5","m4-l6","m4-l7","m4-l8","m4-l9","m4-applied","m4-quiz","m4-portfolio","m4-qa-accuracy","m4-qa-completeness","m4-qa-consistency","m4-qa-formatting","m4-qa-assets","m4-qa-status","m4-qa-fh"]);
 
   // ---- Lesson 4.1 decision list ----
   var l1Tasks = [

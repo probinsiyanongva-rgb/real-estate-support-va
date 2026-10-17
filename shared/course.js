@@ -38,6 +38,10 @@ const RSVA = (() => {
 
   function isComplete(id) {
     const store = readStore();
+    if (/-quiz$/.test(id)) {
+      const pass = store[`quiz-pass:${id}`];
+      return !!(store[id] && store[id].complete && pass && pass.value === true);
+    }
     return !!(store[id] && store[id].complete);
   }
 
@@ -205,10 +209,10 @@ const RSVA = (() => {
           if (!feedback) return;
           const isRight = r.value === correct;
           feedback.classList.remove("correct", "incorrect", "neutral");
-          feedback.classList.add(isRight ? "correct" : "neutral");
+          feedback.classList.add(isRight ? "correct" : "incorrect");
           feedback.classList.add("show");
           const key = wrap.getAttribute("data-key");
-          if (key) markComplete(key, true);
+          if (key) markComplete(key, isRight);
         });
       });
     });
@@ -286,7 +290,23 @@ const RSVA = (() => {
         li.innerHTML = `<span class="mark ${r.isRight ? "right" : "wrong"}">${r.isRight ? "✓" : "✗"}</span><span>${r.prompt}${r.isRight ? "" : ` — ${r.explanation}`}</span>`;
         list.appendChild(li);
       });
-      if (quizId) markComplete(quizId, true);
+      const passThreshold = Number(quizEl.getAttribute("data-pass-percent") || 80);
+      const passed = pct >= passThreshold;
+      if (quizId) {
+        saveField(`quiz-pass:${quizId}`, passed);
+        saveField(`quiz-attempt:${quizId}`, { score: correctCount, total: questions.length, percent: pct, threshold: passThreshold, attemptedAt: new Date().toISOString() });
+        markComplete(quizId, passed);
+      }
+      const status = resultEl.querySelector(".quiz-pass-status");
+      if (status) {
+        status.textContent = passed
+          ? `Passed — ${pct}%. You met the ${passThreshold}% requirement.`
+          : `Not passed yet — ${pct}%. You need ${passThreshold}% to complete this knowledge check. Review the explanations and retry.`;
+        status.classList.toggle("passed", passed);
+        status.classList.toggle("not-passed", !passed);
+      }
+      const retryBtn = quizEl.querySelector("[data-quiz-retry]");
+      if (retryBtn) retryBtn.textContent = passed ? "Review / retry quiz" : "Retry quiz";
       refreshRailAndProgress();
       resultEl.scrollIntoView({ behavior: "smooth", block: "start" });
     });
@@ -326,8 +346,10 @@ const RSVA = (() => {
     if (idsAttr) {
       const ids = idsAttr.split(",").filter(Boolean);
       const done = completionCount(ids);
-      document.querySelectorAll(".route-progress .dots .dot").forEach((dot, i) => {
-        dot.classList.toggle("done", i < done);
+      const dots = Array.from(document.querySelectorAll(".route-progress .dots .dot"));
+      const filledDots = ids.length ? Math.ceil((done / ids.length) * dots.length) : 0;
+      dots.forEach((dot, i) => {
+        dot.classList.toggle("done", i < filledDots);
       });
       document.querySelectorAll("[data-progress-fraction]").forEach((el) => {
         el.textContent = `${done} / ${ids.length}`;

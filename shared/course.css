@@ -3,24 +3,24 @@
    PVA Academy — standalone deployment
    ============================================================ */
 
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
+
 
 :root{
   /* Core palette */
-  --paper: #F6F2E9;
-  --paper-dim: #EFE9DB;
-  --card: #FFFFFE;
-  --ink: #24313D;
-  --ink-soft: #4B5A64;
-  --ink-faint: #637078;
-  --line: #DCD3BF;
-  --line-strong: #C6BB9F;
-  --ledger: #1F4B4A;
-  --ledger-dark: #163736;
-  --ledger-tint: #E7EEEC;
-  --brass: #9C6531;
-  --brass-dark: #8C592A;
-  --brass-tint: #F3E5D2;
+  --paper: #F7F1E5;
+  --paper-dim: #F1EDE4;
+  --card: #FFFDF8;
+  --ink: #24302A;
+  --ink-soft: #68736D;
+  --ink-faint: #68736D;
+  --line: #D9D2C4;
+  --line-strong: #C8C0B0;
+  --ledger: #234F3D;
+  --ledger-dark: #234F3D;
+  --ledger-tint: #EDF3EE;
+  --brass: #D5A23A;
+  --brass-dark: #A67A20;
+  --brass-tint: #F5E3B5;
 
   /* ACT / CLARIFY / VERIFY / ESCALATE — functional, recurring throughout */
   --act: #3E6B8A;
@@ -42,13 +42,13 @@
   --artifact: #6B5C7A;
   --artifact-tint: #ECE7ED;
 
-  --radius: 3px;
-  --radius-lg: 6px;
-  --shadow-soft: 0 1px 2px rgba(36,49,61,0.06);
+  --radius: 10px;
+  --radius-lg: 14px;
+  --shadow-soft: 0 8px 24px rgba(35,79,61,0.07);
   --measure: 680px;
 
-  --font-head: 'Fraunces', Georgia, serif;
-  --font-body: 'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-head: Georgia, 'Times New Roman', serif;
+  --font-body: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }
 
 *, *::before, *::after{ box-sizing: border-box; }
@@ -374,3 +374,27 @@ textarea{ min-height: 90px; resize: vertical; }
   .page-shell{ display:block; }
   body{ background:#fff; }
 }
+
+/* PVA Academy release updates */
+.quiz-pass-status{padding:.7rem .9rem;border-radius:10px;font-weight:700;background:#fbf0e8;color:#704b2c;border:1px solid #ead0c1;max-width:100%;}
+.quiz-pass-status.passed{background:#edf3ee;color:#234f3d;border-color:#c9d9ce;}
+.quiz-pass-status.not-passed{background:#fbf0e8;color:#704b2c;border-color:#ead0c1;}
+.certificate{background:#fffdf7;border:8px double #234f3d;padding:2.6rem 1.8rem;text-align:center;max-width:780px;margin:1.5rem auto;}
+.certificate .seal{display:inline-grid;place-items:center;width:72px;height:72px;border-radius:50%;border:3px solid #d5a23a;color:#234f3d;font-weight:800;font-size:.72rem;letter-spacing:.08em;}
+.certificate h2{font-size:clamp(1.8rem,4vw,2.6rem);color:#234f3d;margin:1.1rem 0 .35rem;}
+.certificate .name{font-size:clamp(1.3rem,3vw,2rem);font-weight:800;color:#234f3d;margin:1rem 0;overflow-wrap:anywhere;}
+.certificate .course-name{font-size:1.35rem;font-weight:800;color:#234f3d;margin-top:.5rem;}
+.certificate .certificate-note{font-size:.82rem;color:#68736d;max-width:620px;margin:1.5rem auto 0;}
+.release-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1.2rem 0;}
+.release-card{background:#fffdf8;border:1px solid #d9d2c4;border-radius:14px;padding:1rem;}
+.release-card h3{margin:.1rem 0 .5rem;color:#234f3d;font-size:1.05rem;}
+.release-status{font-size:.82rem;font-weight:700;color:#68736d;}
+.release-status.done{color:#234f3d;}
+.release-progress{height:8px;background:#e5e0d5;border-radius:99px;overflow:hidden;margin:.65rem 0;}
+.release-progress span{display:block;height:100%;background:#d5a23a;width:0;}
+@media(max-width:650px){.release-grid{grid-template-columns:1fr}.certificate{padding:1.8rem 1rem;border-width:5px;}}
+
+.hub-hero{border-radius:0 0 24px 24px;}
+.module-row,.card,.callout,.before-start{border-radius:14px;}
+
+.small-note{font-size:.88rem;color:var(--ink-soft);}

@@ -48,7 +48,7 @@
         <li><a href="#glossary" data-progress-id="m1-glossary"><span class="rail-check"></span>Quick Glossary</a></li>
         <li><a href="#applied" data-progress-id="m1-applied"><span class="rail-check"></span>Applied Activity</a></li>
         <li><a href="#quiz" data-progress-id="m1-quiz"><span class="rail-check"></span>Knowledge Check</a></li>
-        <li><a href="#portfolio" data-progress-id="m1-portfolio"><span class="rail-check"></span>Portfolio Evidence</a></li>
+        <li><a href="#portfolio" data-progress-id="m1-portfolio"><span class="rail-check"></span>Practice Artifact</a></li>
         <li><a href="#about">Assessment focus &amp; boundaries</a></li>
         <li><a href="#complete">Completion standard</a></li>
       </ol>
@@ -87,11 +87,11 @@
       <p>You will see tags throughout the course that tell you what kind of work you are being asked to complete.</p>
       <div class="tag-legend">
         <div class="tag-legend-item"><span class="tag tag-practice">PRACTICE</span><p>Work you complete while learning and practicing a skill. Practice helps you build confidence and is not submitted for certification.</p></div>
-        <div class="tag-legend-item"><span class="tag tag-portfolio">PORTFOLIO EVIDENCE</span><p>Selected work that demonstrates a competency and becomes part of your final certification portfolio.</p></div>
-        <div class="tag-legend-item"><span class="tag tag-capstone">CAPSTONE</span><p>Work that forms part of the integrated Module 8 simulation and is submitted as final capstone evidence.</p></div>
+        <div class="tag-legend-item"><span class="tag tag-portfolio">PORTFOLIO EVIDENCE</span><p>Practice work that helps you build reusable samples for a future portfolio. No submission to PVA Academy is required.</p></div>
+        <div class="tag-legend-item"><span class="tag tag-capstone">CAPSTONE</span><p>Work that forms part of the integrated Module 8 simulation and helps you practice an end-to-end workflow.</p></div>
         <div class="tag-legend-item"><span class="tag tag-artifact">LEARNING ARTIFACT — NOT GRADED FOR CERTIFICATION</span><p>Required course work that supports your learning but is not scored as certification evidence.</p></div>
       </div>
-      <p>You will see these tags throughout the course. The <strong>Final: Portfolio Submission &amp; Competency Review</strong> section explains exactly what belongs in your final portfolio.</p>
+      <p>You will see these tags throughout the course. Portfolio-tagged work is for practice and for your own future portfolio if you choose to use it; PVA Academy does not require portfolio submission or individual review.</p>
       <div class="mark-done-row"><input type="checkbox" id="cb-tags" data-complete-id="m1-tags"><label for="cb-tags">I understand the tags</label></div>
     </section>
 
@@ -520,7 +520,7 @@
     <section id="quiz">
       <h2>Knowledge Check</h2>
       <p>10 questions. You can retry as many times as you like.</p>
-      <div class="card" data-quiz="m1-quiz">
+      <div class="card" data-quiz="m1-quiz" data-pass-percent="80">
         <div class="quiz-progress"></div>
         <div class="quiz-stage" id="m1-quiz-stage"></div>
         <div class="quiz-nav" style="display:flex;gap:.7rem;margin-top:1rem">
@@ -530,6 +530,7 @@
         </div>
         <div class="quiz-result" style="display:none">
           <span class="quiz-result-badge"></span>
+          <p class="quiz-pass-status" aria-live="polite"></p>
           <ul class="quiz-summary-list"></ul>
           <button class="btn btn-secondary" data-quiz-retry type="button">Retry quiz</button>
         </div>
@@ -540,7 +541,7 @@
     <hr class="divider">
 
     <section id="portfolio">
-      <h2>Portfolio Evidence</h2>
+      <h2>Practice Artifact for Your Portfolio</h2>
 
       <div class="tag tag-portfolio" style="margin-bottom:.5rem">PORTFOLIO EVIDENCE</div>
       <h3 style="margin-top:0">Real Estate Support Workflow Map</h3>
@@ -564,7 +565,7 @@
         <p style="font-size:.85rem;color:var(--ink-faint);margin-top:.6rem">This log carries forward — the same table structure will reappear in every module through Module 8, where you'll finalize it as capstone evidence.</p>
       </div>
 
-      <div class="mark-done-row"><input type="checkbox" id="cb-portfolio" data-complete-id="m1-portfolio"><label for="cb-portfolio">Mark Module 1 portfolio evidence started</label></div>
+      <div class="mark-done-row"><input type="checkbox" id="cb-portfolio" data-complete-id="m1-portfolio"><label for="cb-portfolio">Mark Module 1 practice artifact complete</label></div>
     </section>
 
     <hr class="divider">

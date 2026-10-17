@@ -6,7 +6,7 @@
 <title>Module 8: Real Estate Support VA Simulation — Real Estate Support VA</title>
 <link rel="stylesheet" href="../shared/course.css">
 </head>
-<body data-module-ids="m8-welcome,m8-goal,m8-s1,m8-s2,m8-s3,m8-s4,m8-s5,m8-s6,m8-s7,m8-s8,m8-s9,m8-s10,m8-sim,m8-quiz,m8-portfolio">
+<body data-module-ids="m8-welcome,m8-goal,m8-s1,m8-s2,m8-s3,m8-s4,m8-s5,m8-s6,m8-s7,m8-s8,m8-s9,m8-s10,m8-sim,m8-quiz,m8-portfolio,m8-qa-1,m8-qa-2,m8-qa-3,m8-qa-4,m8-qa-5,m8-qa-6,m8-qa-7,m8-qa-8,m8-qa-9,m8-qa-10,m8-qa-11,m8-qa-12,m8-qa-13,m8-qa-14,m8-qa-15,m8-qa-16,m8-qa-17,m8-qa-18,m8-submit-1,m8-submit-2,m8-submit-3,m8-submit-4,m8-submit-5,m8-submit-6,m8-submit-7,m8-submit-8,m8-submit-9,m8-submit-10,m8-submit-11,m8-submit-12">
 
 <div class="route-bar">
   <a class="home-btn" href="../index.html">🏠 <span>Home</span></a>
@@ -40,7 +40,7 @@
       <ol>
         <li><a href="#sim" data-progress-id="m8-sim"><span class="rail-check"></span>End-to-End Simulation</a></li>
         <li><a href="#quiz" data-progress-id="m8-quiz"><span class="rail-check"></span>Knowledge Check</a></li>
-        <li><a href="#portfolio" data-progress-id="m8-portfolio"><span class="rail-check"></span>Portfolio Evidence</a></li>
+        <li><a href="#portfolio" data-progress-id="m8-portfolio"><span class="rail-check"></span>Practice Artifact</a></li>
         <li><a href="#about">Boundaries &amp; reminders</a></li>
         <li><a href="#complete">Completion standard</a></li>
       </ol>
@@ -496,7 +496,7 @@
     <section id="quiz">
       <h2>Knowledge Check</h2>
       <p>10 questions. You can retry as many times as you like.</p>
-      <div class="card" data-quiz="m8-quiz">
+      <div class="card" data-quiz="m8-quiz" data-pass-percent="80">
         <div class="quiz-progress"></div>
         <div class="quiz-stage" id="m8-quiz-stage"></div>
         <div class="quiz-nav" style="display:flex;gap:.7rem;margin-top:1rem">
@@ -504,7 +504,8 @@
           <button class="btn btn-primary" data-quiz-next type="button">Next →</button>
           <button class="btn btn-brass" data-quiz-submit type="button" style="display:none">See results</button>
         </div>
-        <div class="quiz-result" style="display:none"><span class="quiz-result-badge"></span><ul class="quiz-summary-list"></ul><button class="btn btn-secondary" data-quiz-retry type="button">Retry quiz</button></div>
+        <div class="quiz-result" style="display:none"><span class="quiz-result-badge"></span>
+          <p class="quiz-pass-status" aria-live="polite"></p><ul class="quiz-summary-list"></ul><button class="btn btn-secondary" data-quiz-retry type="button">Retry quiz</button></div>
       </div>
       <div class="mark-done-row"><input type="checkbox" id="cb-quiz" data-complete-id="m8-quiz"><label for="cb-quiz">I've completed the knowledge check</label></div>
     </section>
@@ -512,14 +513,14 @@
     <hr class="divider">
 
     <section id="portfolio">
-      <h2>Portfolio Evidence</h2>
+      <h2>Practice Artifact for Your Portfolio</h2>
 
       <div class="tag tag-capstone" style="margin-bottom:.5rem">CAPSTONE</div>
       <h3 style="margin-top:0">End-to-End Real Estate Support VA Simulation</h3>
-      <p>This is the main certification artifact for Module 8. It should contain the client handoff, task list, work plan, administrative work, CRM support, listing support, research, transaction support, finalized Exception &amp; Escalation Log, QA checklist, final client status report, and the single How I Worked reflection.</p>
+      <p>This is the main applied practice artifact for Module 8. It should contain the client handoff, task list, work plan, administrative work, CRM support, listing support, research, transaction support, finalized Exception &amp; Escalation Log, QA checklist, final client status report, and the single How I Worked reflection.</p>
       <p>The capstone should show integration, not just a collection of disconnected exercises.</p>
 
-      <h3>Capstone Submission Checklist</h3>
+      <h3>Capstone Completion Checklist</h3>
       <ul class="checklist">
         <li><input type="checkbox" id="m8-submit-1" data-checklist-id="m8-submit-1"><label for="m8-submit-1">Client Handoff Task List</label></li>
         <li><input type="checkbox" id="m8-submit-2" data-checklist-id="m8-submit-2"><label for="m8-submit-2">Handoff Clarification Log</label></li>
@@ -535,9 +536,9 @@
         <li><input type="checkbox" id="m8-submit-12" data-checklist-id="m8-submit-12"><label for="m8-submit-12">How I Worked Reflection</label></li>
       </ul>
 
-      <div class="callout"><p style="margin:0">Your <strong>Real Estate Support VA Quick Glossary</strong> should also be finalized at this point. It remains a required course learning artifact, but it is <strong>not graded for certification</strong>. You may include it alongside your portfolio submission as supporting context — the competency review focuses on demonstrated work, not on how many terms you collected.</p></div>
+      <div class="callout"><p style="margin:0">Your <strong>Real Estate Support VA Quick Glossary</strong> should also be finalized at this point as a required learning artifact. Keep it as a personal reference and include it in a future portfolio if you find it useful. You do not need to submit it to PVA Academy for review.</p></div>
 
-      <div class="mark-done-row"><input type="checkbox" id="cb-portfolio" data-complete-id="m8-portfolio"><label for="cb-portfolio">Mark Module 8 portfolio evidence complete</label></div>
+      <div class="mark-done-row"><input type="checkbox" id="cb-portfolio" data-complete-id="m8-portfolio"><label for="cb-portfolio">Mark Module 8 final simulation artifact complete</label></div>
     </section>
 
     <hr class="divider">
@@ -566,12 +567,12 @@
       <h2>Completion Standard</h2>
       <p>You have completed this module when you can demonstrate that you can: receive a realistic client handoff, understand the work, extract and organize requests, prioritize tasks, build a practical work plan, perform routine administrative support, support CRM and lead information, support listing information, conduct defined research, track transaction information, follow client-specific instructions, identify missing and conflicting information, verify before changing uncertain information, ask useful clarification questions, escalate matters outside your role, track pending work, perform a final QA review, communicate progress clearly, maintain professional boundaries, and integrate the five core competencies into one support workflow.</p>
       <p>The standard is not perfection. The standard is whether you can handle a realistic handoff responsibly and produce organized, accurate, trackable support work.</p>
-      <div class="callout"><p style="margin:0"><strong>You have reached the end of the course content.</strong> Module 8 is the final instructional module. The next stage is the Final Portfolio Submission &amp; Competency Review. Completing the course lessons and knowledge checks does not automatically mean certification — certification is based on demonstrated competency through the required portfolio. The review asks a practical question: <em>would this learner be reasonably ready to attempt an entry-level real estate support role with client-specific training?</em> If required work does not meet the standard, revisions may be requested. The goal is not simply to finish the course — the goal is to demonstrate that you can support real work carefully, clearly, and within role.</p></div>
+      <div class="callout"><p style="margin:0"><strong>You have reached the end of the course content.</strong> Module 8 is the final instructional module. The next stage is the course completion check. Your practice artifacts can help you build a future work portfolio, but you do not need to submit them to PVA Academy or request an individual review to receive the Certificate of Completion. The completion check confirms that you have completed the required learning activities and passed the knowledge checks. It does not include an individual portfolio review or a professional assessment of workplace readiness.</p></div>
     </section>
 
     <nav class="lesson-nav-footer no-print">
       <a href="../module-7/"><span class="nav-label">Previous</span><span class="nav-title">← Module 7</span></a>
-      <a href="../final-review/"><span class="nav-label">Next</span><span class="nav-title">Final: Portfolio Submission &amp; Competency Review →</span></a>
+      <a href="../final-review/"><span class="nav-label">Next</span><span class="nav-title">Course Completion &amp; Certificate →</span></a>
     </nav>
 
   </main>
@@ -580,7 +581,7 @@
 <script src="../shared/course.js"></script>
 <script>
 (function () {
-  RSVA.saveField("manifest:module-8", ["m8-welcome","m8-goal","m8-s1","m8-s2","m8-s3","m8-s4","m8-s5","m8-s6","m8-s7","m8-s8","m8-s9","m8-s10","m8-sim","m8-quiz","m8-portfolio"]);
+  RSVA.saveField("manifest:module-8", ["m8-welcome","m8-goal","m8-s1","m8-s2","m8-s3","m8-s4","m8-s5","m8-s6","m8-s7","m8-s8","m8-s9","m8-s10","m8-sim","m8-quiz","m8-portfolio","m8-qa-1","m8-qa-2","m8-qa-3","m8-qa-4","m8-qa-5","m8-qa-6","m8-qa-7","m8-qa-8","m8-qa-9","m8-qa-10","m8-qa-11","m8-qa-12","m8-qa-13","m8-qa-14","m8-qa-15","m8-qa-16","m8-qa-17","m8-qa-18","m8-submit-1","m8-submit-2","m8-submit-3","m8-submit-4","m8-submit-5","m8-submit-6","m8-submit-7","m8-submit-8","m8-submit-9","m8-submit-10","m8-submit-11","m8-submit-12"]);
 
   function buildTable(bodyId, colCount, rowCount, prefix) {
     var body = document.getElementById(bodyId);
