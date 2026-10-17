@@ -39,3 +39,41 @@
 - Progress is stored in the learner's browser. Backups should be downloaded before switching devices or clearing site data.
 - Automated browser interaction testing could not be completed in this environment because local browser navigation was blocked by the runtime. The QA above is source-level and static validation, not a full end-to-end browser sign-off.
 - Fixed module progress dots so they reflect the proportion of requirements completed rather than filling one dot per completed item.
+
+---
+
+# QA integration pass — October 17, 2026 (branch `rc/self-service-certificate`)
+
+The supplied release candidate was imported unchanged as the first commit on this branch. The fixes below were verified in a real browser (headless Chromium) against a case-sensitive local static server.
+
+## Progress, storage and completion rules
+
+- **Storage failures:** reads and writes were already wrapped in `try/catch`, but a failed save made checkboxes and quiz results revert on screen. The course now keeps an in-memory copy for the current page and shows a persistent banner explaining that progress is not being saved. No uncaught errors when storage is blocked or full.
+- **One requirement list:** the per-module requirement IDs now live in `shared/course.js` (`RSVA.COURSE_REQUIREMENTS`). The hub and the completion stage both read from it and use the same rule. Before this change the hub counted a knowledge check as done without a pass record, so it could show "Complete" while the certificate stayed locked.
+- **Knowledge checks:** the manual "I've completed the knowledge check" boxes are now read-only status indicators that tick only after an 80%+ pass. Once a pass is earned, a later lower-scoring review attempt no longer removes it. The best score is recorded.
+- **Practice work:** Applied Activities, Practice Artifacts and the Module 8 simulation can't be marked complete while the answers typed on that page are empty or trivial (at least 80 letters/digits across the section, with real answers in at least 2 fields). Work built outside the course (for example in Google Drive) is still self-attested.
+
+## Certificate
+
+- **Print / Save as PDF was blank.** The print stylesheet hid the panel that contains the certificate. Fixed. The certificate now prints on a single landscape page.
+- The screen, print/PDF and SVG versions now share one wording source. They state that this is self-paced completion recorded in the learner's browser, that knowledge checks were not proctored, that identity was not verified, and that no individual portfolio review took place. They also state it is not a license, certification or accreditation and does not guarantee employment.
+- Long names (up to the 120-character limit) now shrink to fit inside the SVG frame.
+- The acknowledgement checkbox and on-page notices use the same scope wording.
+
+## Content
+
+- Module 3 (Lesson 3.5): added "When a Lead Asks About the Neighborhood". It's Fair Housing awareness guidance: record the question, route it to the licensed agent, share only client-approved objective sources, and don't describe residents. Includes an example reply and CRM note, plus the HUD reference.
+- Module 6 (Lesson 6.7): added "Who Approves What You Send". The VA never proposes, agrees to or changes dates, deadlines, repairs or terms. Change requests from the other side are forwarded to the client, and messages about inspections, contingencies or contract dates are drafted for the licensed professional's approval.
+- Removed leftover "submit" wording in Modules 2, 3, 4 and 7.
+
+## Accessibility, mobile and hosting
+
+- The palette update dropped secondary text and the gold button below WCAG AA contrast (about 370 axe findings). `--ink-soft`/`--ink-faint` and `--brass-dark` were darkened, and gold buttons now use dark text. The palette is otherwise unchanged.
+- Practice-table fields without a label now get an accessible name from their column and row. The Module 6 status-report labels are now linked to their fields. The final-stage progress bar has a progressbar role.
+- On phones, wide practice tables scroll inside their own box instead of pushing the page sideways (this was already a problem on the live site).
+- Added an inline favicon so pages don't log a 404 for `/favicon.ico`.
+
+## Known limitations (unchanged)
+
+- This is a static, no-login course. Completion checks run in the learner's browser and can be bypassed by someone who edits browser storage or the page. Quiz answers are part of the page source. The certificate is a low-stakes completion record, not a verified credential.
+- Beta testers who completed knowledge checks on the earlier build have no stored pass record. They will need to retake those checks (80%+) before the certificate unlocks.
