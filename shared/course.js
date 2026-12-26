@@ -310,14 +310,34 @@ const RSVA = (() => {
       const correct = wrap.getAttribute("data-correct");
       const radios = wrap.querySelectorAll('input[type="radio"]');
       const feedback = wrap.querySelector(".feedback");
+      const key = wrap.getAttribute("data-key");
+      const answerField = key ? `decision-answer:${key}` : "";
+      const explanation = feedback ? feedback.textContent.trim() : "";
+
+      // Restore the learner's last choice and its feedback when they return.
+      const savedAnswer = answerField ? getField(answerField, "") : "";
+      if (savedAnswer) {
+        const savedRadio = Array.from(radios).find((radio) => radio.value === savedAnswer);
+        if (savedRadio) {
+          savedRadio.checked = true;
+          if (feedback) {
+            const wasRight = savedAnswer === correct;
+            feedback.textContent = `${wasRight ? "Correct. " : "Not quite. "}${explanation}`;
+            feedback.classList.remove("correct", "incorrect", "neutral");
+            feedback.classList.add(wasRight ? "correct" : "incorrect", "show");
+          }
+        }
+      }
+
       radios.forEach((r) => {
         r.addEventListener("change", () => {
-          if (!feedback) return;
           const isRight = r.value === correct;
-          feedback.classList.remove("correct", "incorrect", "neutral");
-          feedback.classList.add(isRight ? "correct" : "incorrect");
-          feedback.classList.add("show");
-          const key = wrap.getAttribute("data-key");
+          if (answerField) saveField(answerField, r.value);
+          if (feedback) {
+            feedback.textContent = `${isRight ? "Correct. " : "Not quite. "}${explanation}`;
+            feedback.classList.remove("correct", "incorrect", "neutral");
+            feedback.classList.add(isRight ? "correct" : "incorrect", "show");
+          }
           if (key) markComplete(key, isRight);
         });
       });
