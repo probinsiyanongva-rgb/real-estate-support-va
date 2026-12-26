@@ -7,9 +7,10 @@
 const RSVA = (() => {
   const STORE_KEY = "rsva:progress:v1";
 
-  /* ---------- Course requirements (single source of truth) ----------
-     Used by the course hub and the final completion stage. Each list must
-     match the data-module-ids attribute on that module's <body>. */
+  /* ---------- Certificate requirements (single source of truth) ----------
+     Used by the course hub and final completion stage. Each list contains
+     the knowledge-check ID required for certificate eligibility. Optional
+     lesson markers and practice checklists are tracked separately. */
   const COURSE_REQUIREMENTS = {
     "module-1": ["m1-quiz"],
     "module-2": ["m2-quiz"],
