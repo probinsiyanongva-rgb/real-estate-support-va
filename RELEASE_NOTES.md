@@ -30,6 +30,19 @@
 - Knowledge-check explanations, unlimited retries, and earned-pass protection.
 - Certificate wording continues to clarify that this is a self-paced Certificate of Completion, not a license, professional credential, or employment guarantee.
 
+## Source-level QA completed on the remediation branch
+
+- Parsed all inline JavaScript blocks in the hub, six foundation modules, Practical Application, and certificate page; no syntax errors were found.
+- Confirmed the certificate manifest contains exactly seven knowledge-check IDs: Modules 1–6 and Practical Application.
+- Confirmed each required module knowledge check contains 10 question objects and retains the 80% pass threshold.
+- Confirmed practice-answer validation constants and functions have been removed from the shared completion engine.
+- Confirmed practice fields have no HTML `required`, `minlength`, or `pattern` constraints.
+- Confirmed the visible course map no longer lists Module 7, and the old Module 7 URL now opens a reference page linking to the integrated lessons.
+- Confirmed all static in-page anchor links in the revised course pages resolve.
+- Confirmed the new Practical Application page contains only the three practice activities and the required knowledge check.
+
+Browser-based interaction and certificate tests remain outstanding and must be completed before release.
+
 ## QA still required before release
 
 - Verify all seven knowledge checks render and pass/fail correctly at the 80% threshold.
