@@ -7,18 +7,18 @@
 const RSVA = (() => {
   const STORE_KEY = "rsva:progress:v1";
 
-  /* ---------- Course requirements (single source of truth) ----------
-     Used by the course hub and the final completion stage. Each list must
-     match the data-module-ids attribute on that module's <body>. */
+  /* ---------- Certificate requirements (single source of truth) ----------
+     Used by the course hub and final completion stage. Each list contains
+     the knowledge-check ID required for certificate eligibility. Optional
+     lesson markers and practice checklists are tracked separately. */
   const COURSE_REQUIREMENTS = {
-    "module-1": ["m1-welcome","m1-tags","m1-goal","m1-l1","m1-l2","m1-l3","m1-l4","m1-l5","m1-l6","m1-l7","m1-glossary","m1-applied","m1-quiz","m1-portfolio"],
-    "module-2": ["m2-goal","m2-l1","m2-l2","m2-l3","m2-l4","m2-l5","m2-l6","m2-l7","m2-l8","m2-l9","m2-l10","m2-applied","m2-quiz","m2-portfolio"],
-    "module-3": ["m3-goal","m3-l1","m3-l2","m3-l3","m3-l4","m3-l5","m3-l6","m3-l7","m3-l8","m3-l9","m3-applied","m3-quiz","m3-portfolio"],
-    "module-4": ["m4-welcome","m4-goal","m4-l1","m4-l2","m4-l3","m4-l4","m4-l5","m4-l6","m4-l7","m4-l8","m4-l9","m4-applied","m4-quiz","m4-portfolio","m4-qa-accuracy","m4-qa-completeness","m4-qa-consistency","m4-qa-formatting","m4-qa-assets","m4-qa-status","m4-qa-fh"],
-    "module-5": ["m5-welcome","m5-goal","m5-l1","m5-l2","m5-l3","m5-l4","m5-l5","m5-l6","m5-l7","m5-l8","m5-l9","m5-applied","m5-quiz","m5-portfolio","m5-qa-1","m5-qa-2","m5-qa-3","m5-qa-4","m5-qa-5","m5-qa-6","m5-qa-7","m5-qa-8"],
-    "module-6": ["m6-welcome","m6-goal","m6-l1","m6-l2","m6-l3","m6-l4","m6-l5","m6-l6","m6-l7","m6-l8","m6-l9","m6-applied","m6-quiz","m6-portfolio"],
-    "module-7": ["m7-welcome","m7-goal","m7-l1","m7-l2","m7-l3","m7-l4","m7-l5","m7-l6","m7-l7","m7-l8","m7-l9","m7-applied","m7-quiz","m7-portfolio","m7-nslc-1","m7-nslc-2","m7-nslc-3","m7-nslc-4","m7-nslc-5","m7-nslc-6","m7-nslc-7","m7-nslc-8","m7-nslc-9","m7-nslc-10","m7-app-1","m7-app-2","m7-app-3","m7-app-4","m7-app-5","m7-app-6","m7-app-7","m7-app-8","m7-app-9"],
-    "module-8": ["m8-welcome","m8-goal","m8-s1","m8-s2","m8-s3","m8-s4","m8-s5","m8-s6","m8-s7","m8-s8","m8-s9","m8-s10","m8-sim","m8-quiz","m8-portfolio","m8-qa-1","m8-qa-2","m8-qa-3","m8-qa-4","m8-qa-5","m8-qa-6","m8-qa-7","m8-qa-8","m8-qa-9","m8-qa-10","m8-qa-11","m8-qa-12","m8-qa-13","m8-qa-14","m8-qa-15","m8-qa-16","m8-qa-17","m8-qa-18","m8-submit-1","m8-submit-2","m8-submit-3","m8-submit-4","m8-submit-5","m8-submit-6","m8-submit-7","m8-submit-8","m8-submit-9","m8-submit-10","m8-submit-11","m8-submit-12"]
+    "module-1": ["m1-quiz"],
+    "module-2": ["m2-quiz"],
+    "module-3": ["m3-quiz"],
+    "module-4": ["m4-quiz"],
+    "module-5": ["m5-quiz"],
+    "module-6": ["m6-quiz"],
+    "module-8": ["m8-quiz"]
   };
 
   /* ---------- Storage with in-memory fallback ----------
@@ -241,57 +241,14 @@ const RSVA = (() => {
     return debounced;
   }
 
-  /* ---------- Practice-work check ----------
-     Applied Activities, Practice Artifacts and the Module 8 simulation can
-     only be marked complete when the work typed into that section on this
-     page is substantive. Sections whose work is built outside the course
-     (e.g. in Google Drive) have no in-page fields and stay self-attested. */
-  const PRACTICE_ID = /-(applied|portfolio|sim)$/;
-  const PRACTICE_MIN_TOTAL = 80;   // letters/digits across the section's fields
-  const PRACTICE_MIN_FIELDS = 2;   // fields with a real answer (when 2+ exist)
-  const PRACTICE_FIELD_MIN = 15;   // letters/digits for a field to count
-
-  function meaningfulLength(v) {
-    return String(v || "").replace(/[^\p{L}\p{N}]/gu, "").length;
-  }
-  function practiceFields(el) {
-    const section = el.closest("section");
-    if (!section) return [];
-    return Array.from(section.querySelectorAll("textarea[data-save-id], input[type='text'][data-save-id]"));
-  }
-  function practiceCheck(el) {
-    const fields = practiceFields(el);
-    if (!fields.length) return { ok: true, fields: 0 };
-    const lens = fields.map((f) => meaningfulLength(f.value));
-    const total = lens.reduce((a, b) => a + b, 0);
-    const answered = lens.filter((n) => n >= PRACTICE_FIELD_MIN).length;
-    const needFields = Math.min(PRACTICE_MIN_FIELDS, fields.length);
-    return { ok: total >= PRACTICE_MIN_TOTAL && answered >= needFields, fields: fields.length, total, answered, needFields };
-  }
-  function practiceHint(el, msg) {
-    const row = el.closest(".mark-done-row") || el.parentElement;
-    let hint = row.parentElement.querySelector(`.practice-hint[data-for="${el.id}"]`);
-    if (!hint && !msg) return;
-    if (!hint) {
-      hint = document.createElement("p");
-      hint.className = "practice-hint";
-      hint.setAttribute("data-for", el.id);
-      hint.setAttribute("aria-live", "polite");
-      if (el.id) { hint.id = el.id + "-hint"; el.setAttribute("aria-describedby", hint.id); }
-      row.insertAdjacentElement("afterend", hint);
-    }
-    hint.textContent = msg;
-    hint.hidden = !msg;
-  }
-
   /* ---------- Mark-complete checkboxes ---------- */
   function initCompletionCheckboxes() {
     document.querySelectorAll("[data-complete-id]").forEach((el) => {
       const id = el.getAttribute("data-complete-id");
       el.checked = isComplete(id);
 
-      // Knowledge-check boxes are status indicators: they tick automatically
-      // when the quiz is passed and cannot be ticked by hand.
+      // Knowledge-check boxes are read-only status indicators. All other
+      // completion markers are optional personal progress trackers.
       if (/-quiz$/.test(id)) {
         el.disabled = true;
         el.classList.add("auto-status");
@@ -301,19 +258,6 @@ const RSVA = (() => {
       }
 
       el.addEventListener("change", () => {
-        if (el.checked && PRACTICE_ID.test(id) && !isComplete(id)) {
-          const r = practiceCheck(el);
-          if (!r.ok) {
-            el.checked = false;
-            const msg = r.needFields > 1
-              ? `Add your answers in this activity before marking it complete — write a real response in at least ${r.needFields} of the fields above.`
-              : "Add your answer in this activity before marking it complete — a few words or a single character is not enough.";
-            practiceHint(el, msg);
-            toast("Not marked complete yet — add your answers first.");
-            return;
-          }
-        }
-        if (PRACTICE_ID.test(id)) practiceHint(el, "");
         markComplete(id, el.checked);
         refreshRailAndProgress();
       });
@@ -366,15 +310,38 @@ const RSVA = (() => {
       const correct = wrap.getAttribute("data-correct");
       const radios = wrap.querySelectorAll('input[type="radio"]');
       const feedback = wrap.querySelector(".feedback");
+      const key = wrap.getAttribute("data-key");
+      const answerField = key ? `decision-answer:${key}` : "";
+      const explanation = feedback ? feedback.textContent.trim() : "";
+
+      // Restore the learner's last choice and its feedback when they return.
+      const savedAnswer = answerField ? getField(answerField, "") : "";
+      if (savedAnswer) {
+        const savedRadio = Array.from(radios).find((radio) => radio.value === savedAnswer);
+        if (savedRadio) {
+          savedRadio.checked = true;
+          if (feedback) {
+            const wasRight = savedAnswer === correct;
+            feedback.textContent = `${wasRight ? "Correct. " : "Not quite. "}${explanation}`;
+            feedback.classList.remove("correct", "incorrect", "neutral");
+            feedback.classList.add(wasRight ? "correct" : "incorrect", "show");
+          }
+        }
+      }
+
       radios.forEach((r) => {
         r.addEventListener("change", () => {
-          if (!feedback) return;
           const isRight = r.value === correct;
-          feedback.classList.remove("correct", "incorrect", "neutral");
-          feedback.classList.add(isRight ? "correct" : "incorrect");
-          feedback.classList.add("show");
-          const key = wrap.getAttribute("data-key");
-          if (key) markComplete(key, isRight);
+          if (answerField) saveField(answerField, r.value);
+          if (feedback) {
+            feedback.textContent = `${isRight ? "Correct. " : "Not quite. "}${explanation}`;
+            feedback.classList.remove("correct", "incorrect", "neutral");
+            feedback.classList.add(isRight ? "correct" : "incorrect", "show");
+          }
+          if (key) {
+            markComplete(key, isRight, { silent: true });
+            toast("Answer saved.");
+          }
         });
       });
     });
@@ -525,7 +492,7 @@ const RSVA = (() => {
         dot.classList.toggle("done", i < filledDots);
       });
       document.querySelectorAll("[data-progress-fraction]").forEach((el) => {
-        el.textContent = `${done} / ${ids.length}`;
+        el.textContent = `${done} / ${ids.length} key checkpoints`;
       });
     }
   }

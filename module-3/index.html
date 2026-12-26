@@ -7,7 +7,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%2730%27 fill=%27%23234F3D%27/%3E%3Ctext x=%2732%27 y=%2740%27 font-family=%27Arial%27 font-size=%2722%27 font-weight=%27700%27 fill=%27%23D5A23A%27 text-anchor=%27middle%27%3EVA%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="../shared/course.css">
 </head>
-<body data-module-ids="m3-goal,m3-l1,m3-l2,m3-l3,m3-l4,m3-l5,m3-l6,m3-l7,m3-l8,m3-l9,m3-applied,m3-quiz,m3-portfolio">
+<body data-module-ids="m3-l1,m3-l5,m3-l9,m3-quiz">
 
 <div class="route-bar">
   <a class="home-btn" href="../index.html">🏠 <span>Home</span></a>
@@ -52,6 +52,7 @@
     <section id="goal">
       <div class="eyebrow"><span class="num">3</span>Module 3 · CRM &amp; Lead Management</div>
       <h1>CRM &amp; Lead Management</h1>
+      <div class="callout"><p style="margin:0"><strong>About practice:</strong> Activities, saved answers, checklists, and lesson markers are for your own learning and progress tracking. They are optional and are not graded. You can continue even if an answer is short, incomplete, or incorrect. The certificate requirement is to pass this module's knowledge check with at least 80%.</p></div>
       <p class="lede">In this module, you will learn how to organize contact and lead information, maintain accurate records, document activity, manage follow-ups, and support a real estate professional's pipeline.</p>
       <p>The goal is not to turn you into a salesperson. Your job as a support VA is to help keep information organized, current, traceable, and actionable so the real estate professional can make informed decisions and follow through on their work.</p>
 
@@ -71,7 +72,7 @@
         <li>Know when to act, clarify, verify, or escalate.</li>
         <li>Maintain a CRM &amp; Lead Management Tracker.</li>
       </ul>
-      <div class="mark-done-row"><input type="checkbox" id="cb-goal" data-complete-id="m3-goal"><label for="cb-goal">I've reviewed the goal and outcomes</label></div>
+      
     </section>
 
     <hr class="divider">
@@ -126,7 +127,7 @@
         </div>
       </div>
 
-      <div class="mark-done-row"><input type="checkbox" id="cb-l1" data-complete-id="m3-l1"><label for="cb-l1">Mark Lesson 3.1 complete</label></div>
+      <div class="mark-done-row"><input type="checkbox" id="cb-l1" data-complete-id="m3-l1"><label for="cb-l1">Optional: mark Lesson 3.1 complete</label></div>
     </section>
 
     <hr class="divider">
@@ -170,7 +171,7 @@
         <div class="field" style="margin-top:1rem"><label for="classify-notes">PROVE: your classification for each, and why</label><textarea id="classify-notes" data-save-id="m3-l2-classify" style="min-height:100px"></textarea></div>
       </div>
 
-      <div class="mark-done-row"><input type="checkbox" id="cb-l2" data-complete-id="m3-l2"><label for="cb-l2">Mark Lesson 3.2 complete</label></div>
+      
     </section>
 
     <hr class="divider">
@@ -206,7 +207,7 @@
       </div>
       <div class="card"><div class="eyebrow"><span class="tag tag-practice">PRACTICE</span></div><h4>PROVE: Messy Contact Cleanup</h4><p>Clean 10 fictional contact records using the provided dataset (see the Applied Activity below, which uses the full 10-record set). Do not invent missing information. Flag information that cannot safely be corrected from the available sources.</p></div>
 
-      <div class="mark-done-row"><input type="checkbox" id="cb-l3" data-complete-id="m3-l3"><label for="cb-l3">Mark Lesson 3.3 complete</label></div>
+      
     </section>
 
     <hr class="divider">
@@ -244,7 +245,7 @@
         <div class="field" style="margin-top:1rem"><label for="pipeline-review">PROVE: Pipeline Review — which records need attention, and why?</label><textarea id="pipeline-review" data-save-id="m3-l4-pipeline-review" style="min-height:100px"></textarea></div>
       </div>
 
-      <div class="mark-done-row"><input type="checkbox" id="cb-l4" data-complete-id="m3-l4"><label for="cb-l4">Mark Lesson 3.4 complete</label></div>
+      
     </section>
 
     <hr class="divider">
@@ -295,7 +296,7 @@
         <div class="field" style="margin-top:1rem"><label for="notes-rewrite">Your rewritten, factual notes</label><textarea id="notes-rewrite" data-save-id="m3-l5-notes-rewrite" style="min-height:100px"></textarea></div>
       </div>
 
-      <div class="mark-done-row"><input type="checkbox" id="cb-l5" data-complete-id="m3-l5"><label for="cb-l5">Mark Lesson 3.5 complete</label></div>
+      <div class="mark-done-row"><input type="checkbox" id="cb-l5" data-complete-id="m3-l5"><label for="cb-l5">Optional: mark Lesson 3.5 complete</label></div>
     </section>
 
     <hr class="divider">
@@ -321,11 +322,24 @@
 
       <h3>The Follow-up Queue</h3>
       <p>A follow-up queue can help you see what is due today, what is overdue, what is waiting, what has been completed, what needs clarification, and what requires client action.</p>
+      <p><strong>Fictional queue — scenario date: September 9.</strong> Use this sample to identify one overdue item, one item due today, one item with no clear next action, and one item waiting on someone else. Each row represents a separate fictional record; use the dates and assigned owner shown here.</p>
+      <div class="card card-example">
+        <table>
+          <thead><tr><th>Contact</th><th>Status</th><th>Last Contact</th><th>Next Action</th><th>Follow-up Date</th><th>Owner</th></tr></thead>
+          <tbody>
+            <tr><td>Diana Cruz</td><td>Contacted</td><td>Sep 5</td><td>Send requested property details</td><td>Sep 8</td><td>VA</td></tr>
+            <tr><td>Robert Nguyen</td><td>New</td><td>Sep 8</td><td>Review inquiry and record the assigned agent</td><td>Sep 9</td><td>VA</td></tr>
+            <tr><td>Tom Alvarez</td><td>Active prospect</td><td>Sep 1</td><td>Not recorded</td><td>—</td><td>Agent</td></tr>
+            <tr><td>Linda Park</td><td>Waiting</td><td>Sep 6</td><td>Await seller's reply about appointment availability</td><td>Sep 10</td><td>Agent</td></tr>
+            <tr><td>Carlos Mendes</td><td>New</td><td>Sep 6</td><td>Follow up soon</td><td>Not specified</td><td>Unclear</td></tr>
+          </tbody>
+        </table>
+      </div>
 
       <div class="card card-do">
         <div class="eyebrow">DO <span class="tag tag-practice" style="margin-left:.4em">PRACTICE</span></div>
         <h4>Review a Follow-up Queue</h4>
-        <p>Review a fictional queue and identify overdue items, items due today, items with no next action, items waiting on someone else, and items that need clarification.</p>
+        <p>Review the queue above. Diana's follow-up date has passed; Robert's follow-up is due today; Tom has no recorded next action; Linda is waiting for the seller's reply; and Carlos's next action, date, and owner need clarification.</p>
       </div>
       <div class="card">
         <div class="eyebrow"><span class="tag tag-practice">PRACTICE</span></div>
@@ -335,7 +349,7 @@
         <button class="btn btn-secondary" type="button" id="add-followup-row">+ Add row</button>
       </div>
 
-      <div class="mark-done-row"><input type="checkbox" id="cb-l6" data-complete-id="m3-l6"><label for="cb-l6">Mark Lesson 3.6 complete</label></div>
+      
     </section>
 
     <hr class="divider">
@@ -373,7 +387,7 @@
         <div class="field"><label for="hygiene-report">Your hygiene report</label><textarea id="hygiene-report" data-save-id="m3-l7-hygiene-report" style="min-height:110px"></textarea></div>
       </div>
 
-      <div class="mark-done-row"><input type="checkbox" id="cb-l7" data-complete-id="m3-l7"><label for="cb-l7">Mark Lesson 3.7 complete</label></div>
+      
     </section>
 
     <hr class="divider">
@@ -381,7 +395,8 @@
     <section id="l8">
       <div class="eyebrow"><span class="num">3.8</span>Lesson</div>
       <h2>CRM Tasks, Reminders &amp; Next Actions</h2>
-      <p>CRM systems often contain several fields that look similar but serve different purposes. Three especially important concepts are <strong>Status, Next Action, and Due Date.</strong></p>
+      <p>CRM systems often contain several fields that look similar but serve different purposes. Three especially important concepts are <strong>Status, Next Action, and Due Date.</strong> Review these sample records before working through the fields.</p>
+      <div class="card card-example"><table><thead><tr><th>Contact</th><th>Status</th><th>Next Action</th><th>Due Date</th></tr></thead><tbody><tr><td>Robert Nguyen</td><td>New</td><td>Review inquiry and record assigned agent</td><td>September 9</td></tr><tr><td>Linda Park</td><td>Waiting</td><td>Await seller's reply about appointment availability</td><td>September 10</td></tr><tr><td>Carlos Mendes</td><td>New</td><td>Follow up soon</td><td>Not specified</td></tr></tbody></table></div>
       <h3>Status</h3><p>Describes the current state — New, Contacted, Waiting, Active, Closed.</p>
       <h3>Next Action</h3><p>Describes what needs to happen next — send requested property information, confirm appointment, follow up on unanswered email, ask agent for clarification.</p>
       <h3>Due Date</h3><p>Tells you when the next action should happen. Example: Status: Contacted. Next Action: Follow up on property information. Due Date: September 10. These three fields work together.</p>
@@ -401,7 +416,7 @@
         <div class="field"><label for="next-action-review">Your review</label><textarea id="next-action-review" data-save-id="m3-l8-next-action" style="min-height:90px"></textarea></div>
       </div>
 
-      <div class="mark-done-row"><input type="checkbox" id="cb-l8" data-complete-id="m3-l8"><label for="cb-l8">Mark Lesson 3.8 complete</label></div>
+      
     </section>
 
     <hr class="divider">
@@ -416,6 +431,9 @@
       <div class="callout"><p style="margin:0"><strong>The tool may change, but the workflow can remain the same.</strong></p></div>
       <p>If you understand that a task involves Contact → Status → Activity → Follow-up → Next Action, you already understand part of the workflow even if the client's CRM uses different screens and labels. This is why the course focuses on process before software.</p>
 
+      <h3>Learn the Workflow Before the Interface</h3>
+      <p>When a client introduces an unfamiliar CRM, first learn the fields and actions that matter for the assigned task: the contact record, current status, activity history, next action, and due date. Review the client's field guide or SOP, use a training record if available, and verify that any permitted update saved to the correct contact. Do not create test contacts or change live records just to explore the software.</p>
+
       <h3>You Do Not Need a Paid CRM</h3>
       <p>You will practice the concepts using free tools such as Google Sheets, Google Docs, and Google Drive. The purpose is to learn what information needs to be tracked, how records should be organized, how follow-ups are managed, how data quality is checked, how to recognize exceptions, and how to document work. Industry platforms are included for awareness, not as required purchases.</p>
 
@@ -425,7 +443,19 @@
       <div class="card card-do">
         <div class="eyebrow">DO <span class="tag tag-practice" style="margin-left:.4em">PRACTICE</span></div>
         <h4>Compare Systems</h4>
-        <p>Review a fictional CRM screen and compare it with your Google Sheets tracker. Identify fields that serve the same purpose, different names for similar information, and information that appears in one system but not the other.</p>
+        <p>Review the fictional CRM record below and compare it with your Google Sheets tracker. Identify fields that serve the same purpose, different names for similar information, and information that appears in one system but not the other.</p>
+        <div class="card card-example">
+          <p><strong>Sample CRM view — training record</strong></p>
+          <table>
+            <thead><tr><th>Contact</th><th>Lead Status</th><th>Activity</th><th>Task / Next Action</th><th>Task Due</th></tr></thead>
+            <tbody>
+              <tr><td>Amelia Brooks</td><td>Contacted</td><td>Email sent Sep 4</td><td>Send requested property details</td><td>Sep 7</td></tr>
+              <tr><td>Marcus Lee</td><td>New</td><td>Open-house form received Sep 8</td><td>Review new inquiry</td><td>Sep 9</td></tr>
+              <tr><td>Sofia Patel</td><td>Waiting</td><td>Agent called Sep 6</td><td>Agent to confirm next step</td><td>Not set</td></tr>
+            </tbody>
+          </table>
+          <p class="small-note">This is a fictional, simplified training view—not a screenshot or exact interface from any CRM platform.</p>
+        </div>
       </div>
       <div class="card">
         <div class="eyebrow"><span class="tag tag-practice">PRACTICE</span></div>
@@ -443,7 +473,7 @@
         <p style="margin-top:.6rem">The goal is to understand the workflow, not memorize a particular software interface.</p>
       </div>
 
-      <div class="mark-done-row"><input type="checkbox" id="cb-l9" data-complete-id="m3-l9"><label for="cb-l9">Mark Lesson 3.9 complete</label></div>
+      <div class="mark-done-row"><input type="checkbox" id="cb-l9" data-complete-id="m3-l9"><label for="cb-l9">Optional: mark Lesson 3.9 complete</label></div>
     </section>
 
     <hr class="divider">
@@ -469,7 +499,7 @@
 
       <div class="callout" style="margin-top:1.6rem"><p style="margin:0">Some workplace situations can have more than one reasonable next step. The suggested handling below represents the safest approach based on the information provided. In actual client work, always follow the client's SOP, definitions, and escalation rules.</p></div>
 
-      <div class="mark-done-row"><input type="checkbox" id="cb-applied" data-complete-id="m3-applied"><label for="cb-applied">Mark Applied Activity complete</label></div>
+      
     </section>
 
     <hr class="divider">
@@ -525,7 +555,7 @@
         <div class="field"><label for="m3-ssr-issues">Issues / Escalations</label><textarea id="m3-ssr-issues" data-save-id="m3-ssr-issues" style="min-height:60px"></textarea></div>
       </div>
 
-      <div class="mark-done-row"><input type="checkbox" id="cb-portfolio" data-complete-id="m3-portfolio"><label for="cb-portfolio">Mark Module 3 practice artifact complete</label></div>
+      
     </section>
 
     <hr class="divider">
@@ -535,7 +565,7 @@
       <h2>Quick Glossary Update</h2>
       <p>Continue building your Real Estate Support VA Quick Glossary. Add the important terms introduced in this module:</p>
       <ul class="glossary-list" id="glossary-list"></ul>
-      <div class="callout"><p style="margin:0"><strong>The glossary is a required learning artifact for this course. Keep it as a personal reference and include it in a future portfolio if useful; no submission or individual review is required.</strong></p></div>
+      <div class="callout"><p style="margin:0"><strong>Optional reference:</strong> add terms when they are useful to your learning. Keep it for your own reference; it is not required for lesson progress or certification.</p></div>
     </section>
 
     <hr class="divider">

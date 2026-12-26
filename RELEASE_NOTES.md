@@ -1,3 +1,61 @@
+# Beginner-friendly course remediation — December 26, 2026
+
+## Revised course structure
+
+- The learner pathway now contains six foundation modules followed by a shorter Practical Application. The former Module 7 URL remains available as a reference page; its useful client-system concepts are integrated into Modules 1, 2, 3, and 6.
+- The final Practical Application contains three short activities: organize a client handoff, choose an appropriate support action, and prepare a concise client status update.
+- The former extended capstone deliverables and checklists are no longer part of the visible required learning path.
+
+## Completion and practice rules
+
+- Certificate eligibility now depends on seven knowledge checks: one in each of Modules 1–6 and one in the Practical Application.
+- Each knowledge check requires at least 80%; learners may retry without limit. An earned pass remains recorded if a later attempt scores lower.
+- Applied activities, portfolio samples, checklists, and lesson progress markers are optional. They do not block lesson navigation or certificate eligibility.
+- Removed the practice-answer length and field-count validation that previously prevented learners from marking practice sections complete.
+- Retained a small number of optional lesson progress markers in each foundation module and in the Practical Application. Repetitive acknowledgments were removed.
+- The learner's name and certificate-scope acknowledgment remain required to generate the certificate.
+
+## Learner progress preservation
+
+- Kept the existing `rsva:progress:v1` local-storage namespace.
+- Retained existing saved answers, optional completion marks, checklist states, and quiz pass records. Removing an item from the certificate manifest does not delete its stored record.
+- Existing learners who already passed a required knowledge check should retain that pass. The seven new certificate requirements use the existing quiz IDs.
+- The existing progress backup format remains unchanged.
+
+## Safeguards retained
+
+- Browser storage failure warning and in-memory fallback.
+- Autosave for practice fields.
+- Progress backup and restore.
+- Knowledge-check explanations, unlimited retries, and earned-pass protection.
+- Certificate wording continues to clarify that this is a self-paced Certificate of Completion, not a license, professional credential, or employment guarantee.
+
+## Source-level QA completed on the remediation branch
+
+- Parsed all inline JavaScript blocks in the hub, six foundation modules, Practical Application, and certificate page; no syntax errors were found.
+- Confirmed the certificate manifest contains exactly seven knowledge-check IDs: Modules 1–6 and Practical Application.
+- Confirmed each required module knowledge check contains 10 question objects and retains the 80% pass threshold.
+- Confirmed practice-answer validation constants and functions have been removed from the shared completion engine.
+- Confirmed practice fields have no HTML `required`, `minlength`, or `pattern` constraints.
+- Confirmed the visible course map no longer lists Module 7, and the old Module 7 URL now opens a reference page linking to the integrated lessons.
+- Confirmed all static in-page anchor links in the revised course pages resolve.
+- Confirmed the new Practical Application page contains only the three practice activities and the required knowledge check.
+
+A signed-out cloud-browser retest of the deployed preview passed the nine requested remediation focus areas, including practice non-blocking behavior, quiz thresholds and retries, certificate gating/generation, and corrected navigation. A final polish pass then clarified the sample data, status definitions, optional glossary wording, decision-exercise feedback, and progress-counter label. Before release, still complete the manual checks listed below.
+
+## Final manual checks still required before release
+
+- Verify all seven knowledge checks render and pass/fail correctly at the 80% threshold.
+- Verify that empty, short, incorrect, and incomplete practice answers never block navigation or progress.
+- Verify that optional markers and checklists remain optional.
+- Test fresh learner progress and existing progress containing previously earned quiz passes and saved practice answers.
+- Confirm certificate print / Save as PDF and SVG download.
+- Test progress backup and restore.
+- Check the layout on a phone and verify the desktop horizontal overflow observation around 1040px.
+- If practical, test keyboard navigation and a second browser. These checks have not yet been reported as completed.
+
+---
+
 # Real Estate Support VA — Release Candidate Notes
 
 ## Certification model
@@ -77,3 +135,15 @@ The supplied release candidate was imported unchanged as the first commit on thi
 
 - This is a static, no-login course. Completion checks run in the learner's browser and can be bypassed by someone who edits browser storage or the page. Quiz answers are part of the page source. The certificate is a low-stakes completion record, not a verified credential.
 - Beta testers who completed knowledge checks on the earlier build have no stored pass record. They will need to retake those checks (80%+) before the certificate unlocks.
+
+
+## Final polish pass — December 26, 2026
+
+- Updated Lesson 1.3 to show the revised six-module-plus-Practical-Application sequence; removed the retired Systems stage from the progression diagram.
+- Reworded the Module 1 glossary introduction so it is clearly an optional learner reference rather than an expected course artifact.
+- Revised the Module 3.6 sample queue so each requested finding has one clear answer and the records are consistent with the earlier examples. Added the sample CRM records directly to Lesson 3.8 so learners can complete the activity from the page.
+- Added fictional status definitions to Module 6.6 and aligned the Closing Disclosure / Final Closing Documents responsible-party examples in Module 6.5 with the applied activity.
+- Changed decision-exercise notifications to say “Answer saved.” rather than implying that a separate completion marker was set.
+- Clarified the module progress fraction as “key checkpoints” to distinguish it from the decorative progress dots.
+- Moved the lesson navigation to its compact layout at widths up to 1040px to address the reported horizontal overflow around tablet-sized desktop widths.
+- Source-level checks after this pass: pending final verification.
