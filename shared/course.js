@@ -338,7 +338,10 @@ const RSVA = (() => {
             feedback.classList.remove("correct", "incorrect", "neutral");
             feedback.classList.add(isRight ? "correct" : "incorrect", "show");
           }
-          if (key) markComplete(key, isRight);
+          if (key) {
+            markComplete(key, isRight, { silent: true });
+            toast("Answer saved.");
+          }
         });
       });
     });
