@@ -411,3 +411,10 @@ textarea{ min-height: 90px; resize: vertical; }
 .practice-hint[hidden]{ display:none; }
 .mark-done-row input.auto-status:disabled + label{ color: var(--ink-soft); cursor:default; }
 .mark-done-row input.auto-status:disabled{ cursor:default; }
+
+/* Keep the module header compact on narrow phone screens. The checkpoint
+   count remains visible; the decorative progress dots are hidden. */
+@media (max-width: 640px){
+  .route-progress .dots{ display:none; }
+  .route-progress{ font-size:.8rem; gap:.35rem; }
+}
