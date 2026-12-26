@@ -145,4 +145,5 @@ The supplied release candidate was imported unchanged as the first commit on thi
 - Added fictional status definitions to Module 6.6 and aligned the Closing Disclosure / Final Closing Documents responsible-party examples in Module 6.5 with the applied activity.
 - Changed decision-exercise notifications to say “Answer saved.” rather than implying that a separate completion marker was set.
 - Clarified the module progress fraction as “key checkpoints” to distinguish it from the decorative progress dots.
+- Moved the lesson navigation to its compact layout at widths up to 1040px to address the reported horizontal overflow around tablet-sized desktop widths.
 - Source-level checks after this pass: pending final verification.
