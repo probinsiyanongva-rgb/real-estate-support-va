@@ -1,3 +1,46 @@
+# Beginner-friendly course remediation — December 26, 2026
+
+## Revised course structure
+
+- The learner pathway now contains six foundation modules followed by a shorter Practical Application. The former Module 7 URL remains available as a reference page; its useful client-system concepts are integrated into Modules 1, 2, 3, and 6.
+- The final Practical Application contains three short activities: organize a client handoff, choose an appropriate support action, and prepare a concise client status update.
+- The former extended capstone deliverables and checklists are no longer part of the visible required learning path.
+
+## Completion and practice rules
+
+- Certificate eligibility now depends on seven knowledge checks: one in each of Modules 1–6 and one in the Practical Application.
+- Each knowledge check requires at least 80%; learners may retry without limit. An earned pass remains recorded if a later attempt scores lower.
+- Applied activities, portfolio samples, checklists, and lesson progress markers are optional. They do not block lesson navigation or certificate eligibility.
+- Removed the practice-answer length and field-count validation that previously prevented learners from marking practice sections complete.
+- Retained a small number of optional lesson progress markers in each foundation module and in the Practical Application. Repetitive acknowledgments were removed.
+- The learner's name and certificate-scope acknowledgment remain required to generate the certificate.
+
+## Learner progress preservation
+
+- Kept the existing `rsva:progress:v1` local-storage namespace.
+- Retained existing saved answers, optional completion marks, checklist states, and quiz pass records. Removing an item from the certificate manifest does not delete its stored record.
+- Existing learners who already passed a required knowledge check should retain that pass. The seven new certificate requirements use the existing quiz IDs.
+- The existing progress backup format remains unchanged.
+
+## Safeguards retained
+
+- Browser storage failure warning and in-memory fallback.
+- Autosave for practice fields.
+- Progress backup and restore.
+- Knowledge-check explanations, unlimited retries, and earned-pass protection.
+- Certificate wording continues to clarify that this is a self-paced Certificate of Completion, not a license, professional credential, or employment guarantee.
+
+## QA still required before release
+
+- Verify all seven knowledge checks render and pass/fail correctly at the 80% threshold.
+- Verify that empty, short, incorrect, and incomplete practice answers never block navigation or progress.
+- Verify that optional markers and checklists remain optional.
+- Test fresh learner progress and existing progress containing previously earned quiz passes and saved practice answers.
+- Test certificate eligibility, certificate print/SVG output, progress export/import, and browser storage failure.
+- Run mobile and desktop browser checks on the deployed preview before merging to `main`.
+
+---
+
 # Real Estate Support VA — Release Candidate Notes
 
 ## Certification model
