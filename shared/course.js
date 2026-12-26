@@ -492,7 +492,7 @@ const RSVA = (() => {
         dot.classList.toggle("done", i < filledDots);
       });
       document.querySelectorAll("[data-progress-fraction]").forEach((el) => {
-        el.textContent = `${done} / ${ids.length}`;
+        el.textContent = `${done} / ${ids.length} key checkpoints`;
       });
     }
   }
