@@ -41,16 +41,18 @@
 - Confirmed all static in-page anchor links in the revised course pages resolve.
 - Confirmed the new Practical Application page contains only the three practice activities and the required knowledge check.
 
-Browser-based interaction and certificate tests remain outstanding and must be completed before release.
+A signed-out cloud-browser retest of the deployed preview passed the nine requested remediation focus areas, including practice non-blocking behavior, quiz thresholds and retries, certificate gating/generation, and corrected navigation. A final polish pass then clarified the sample data, status definitions, optional glossary wording, decision-exercise feedback, and progress-counter label. Before release, still complete the manual checks listed below.
 
-## QA still required before release
+## Final manual checks still required before release
 
 - Verify all seven knowledge checks render and pass/fail correctly at the 80% threshold.
 - Verify that empty, short, incorrect, and incomplete practice answers never block navigation or progress.
 - Verify that optional markers and checklists remain optional.
 - Test fresh learner progress and existing progress containing previously earned quiz passes and saved practice answers.
-- Test certificate eligibility, certificate print/SVG output, progress export/import, and browser storage failure.
-- Run mobile and desktop browser checks on the deployed preview before merging to `main`.
+- Confirm certificate print / Save as PDF and SVG download.
+- Test progress backup and restore.
+- Check the layout on a phone and verify the desktop horizontal overflow observation around 1040px.
+- If practical, test keyboard navigation and a second browser. These checks have not yet been reported as completed.
 
 ---
 
@@ -133,3 +135,14 @@ The supplied release candidate was imported unchanged as the first commit on thi
 
 - This is a static, no-login course. Completion checks run in the learner's browser and can be bypassed by someone who edits browser storage or the page. Quiz answers are part of the page source. The certificate is a low-stakes completion record, not a verified credential.
 - Beta testers who completed knowledge checks on the earlier build have no stored pass record. They will need to retake those checks (80%+) before the certificate unlocks.
+
+
+## Final polish pass — December 26, 2026
+
+- Updated Lesson 1.3 to show the revised six-module-plus-Practical-Application sequence; removed the retired Systems stage from the progression diagram.
+- Reworded the Module 1 glossary introduction so it is clearly an optional learner reference rather than an expected course artifact.
+- Revised the Module 3.6 sample queue so each requested finding has one clear answer and the records are consistent with the earlier examples. Added the sample CRM records directly to Lesson 3.8 so learners can complete the activity from the page.
+- Added fictional status definitions to Module 6.6 and aligned the Closing Disclosure / Final Closing Documents responsible-party examples in Module 6.5 with the applied activity.
+- Changed decision-exercise notifications to say “Answer saved.” rather than implying that a separate completion marker was set.
+- Clarified the module progress fraction as “key checkpoints” to distinguish it from the decorative progress dots.
+- Source-level checks after this pass: pending final verification.
