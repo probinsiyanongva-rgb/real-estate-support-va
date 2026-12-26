@@ -3,11 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Module 8: Real Estate Support VA Simulation — Real Estate Support VA</title>
+<title>Practical Application — Real Estate Support VA</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%2730%27 fill=%27%23234F3D%27/%3E%3Ctext x=%2732%27 y=%2740%27 font-family=%27Arial%27 font-size=%2722%27 font-weight=%27700%27 fill=%27%23D5A23A%27 text-anchor=%27middle%27%3EVA%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="../shared/course.css">
+<style>
+  .page-shell{display:block!important;max-width:960px;margin:0 auto;padding:0 1rem}
+  .lesson-rail,.rail-toggle,.route-progress{display:none!important}
+  .lesson-main{max-width:900px;margin:2rem auto 4rem}
+  .lesson-main>section:not(#practical-intro):not(#practical-1):not(#practical-2):not(#practical-3):not(#quiz){display:none!important}
+  .lesson-main>hr.divider{display:none!important}
+  .practical-field{margin:1rem 0}
+  .practical-field textarea{min-height:100px}
+</style>
 </head>
-<body data-module-ids="m8-s1,m8-s2,m8-s10,m8-quiz">
+<body data-module-ids="m8-practice-1,m8-practice-2,m8-practice-3,m8-quiz">
 
 <div class="route-bar">
   <a class="home-btn" href="../index.html">🏠 <span>Home</span></a>
@@ -120,7 +129,7 @@
       <h3>Step 3: Identify Uncertainty</h3>
       <p>Look for words such as <em>maybe, I think, check, confirm, if you find it, not sure, update, ASAP, use the latest, make sure</em> — these can signal that information needs clarification or verification.</p>
       <div class="callout"><p style="margin:0">This is a KNOW section — the actual Client Handoff Task List you build from it is Part 1 of the <a href="#sim">End-to-End Simulation</a> below.</p></div>
-      <div class="mark-done-row"><input type="checkbox" id="cb-s1" data-complete-id="m8-s1"><label for="cb-s1">Mark 8.1 complete</label></div>
+      
     </section>
 
     <hr class="divider">
@@ -149,7 +158,7 @@
       </div>
       <p>Sometimes more than one applies. For example: the transaction tracker says September 25; a newer-looking document says September 27; the client has not confirmed which date is correct. The first step is <strong>VERIFY</strong>. If resolving the conflict requires the client or another authorized professional to interpret the transaction documents, it may then become an <strong>ESCALATE</strong> situation.</p>
       <div class="callout"><p style="margin:0">The Handoff Clarification Log built from this section is Part 2 of the <a href="#sim">End-to-End Simulation</a> below.</p></div>
-      <div class="mark-done-row"><input type="checkbox" id="cb-s2" data-complete-id="m8-s2"><label for="cb-s2">Mark 8.2 complete</label></div>
+      
     </section>
 
     <hr class="divider">
@@ -305,7 +314,7 @@
       <h3>A Useful Reflection Structure</h3>
       <p><em>I prioritized... / I clarified... / I verified... / I escalated... / One thing I would improve... / With client-specific training, I would want to learn...</em></p>
       <div class="callout"><p style="margin:0">This reflection — the only formal reflection required in the course — is Part 12 of the <a href="#sim">End-to-End Simulation</a> below.</p></div>
-      <div class="mark-done-row"><input type="checkbox" id="cb-s10" data-complete-id="m8-s10"><label for="cb-s10">Mark 8.10 complete</label></div>
+      
     </section>
 
     <hr class="divider">
@@ -494,7 +503,46 @@
 
     <hr class="divider">
 
-    <section id="quiz">
+    <section id="practical-intro">
+      <div class="eyebrow">PRACTICAL APPLICATION · FINAL LEARNING MODULE</div>
+      <h1>Practical Application</h1>
+      <p class="lede">Use what you have learned in a short, fictional client handoff. You will organize the requests, decide what can be handled or needs attention, and write a brief status update.</p>
+      <div class="callout"><p style="margin:0"><strong>These are practice areas.</strong> Your answers save in this browser, but they are not graded and do not affect your ability to continue or earn the course certificate.</p></div>
+    </section>
+
+    <section id="practical-1">
+      <div class="eyebrow"><span class="num">1</span> PRACTICE</div>
+      <h2>Organize the Client Handoff</h2>
+      <p>Imagine a client sends you these requests at the start of the workday:</p>
+      <ul>
+        <li>Save the new buyer inquiry and its contact details in the CRM.</li>
+        <li>Update a listing after the agent confirms the approved price and status.</li>
+        <li>Arrange a showing, but the request does not include a time zone.</li>
+        <li>Check a transaction folder because the tracker and one document show different dates.</li>
+      </ul>
+      <p>Group the requests by task and note what information or instruction you need before acting.</p>
+      <div class="practical-field"><label for="handoff-organize">Your handoff notes</label><textarea id="handoff-organize" data-save-id="m8-practical-handoff" placeholder="List the requests, relevant details, and any missing information..."></textarea></div>
+      <div class="mark-done-row"><input type="checkbox" id="cb-practical-1" data-complete-id="m8-practice-1"><label for="cb-practical-1">I have reviewed and practiced organizing the handoff</label></div>
+    </section>
+
+    <section id="practical-2">
+      <div class="eyebrow"><span class="num">2</span> PRACTICE</div>
+      <h2>Choose the Next Support Action</h2>
+      <p>For each request, decide whether you can <strong>ACT</strong>, need to <strong>CLARIFY</strong>, should <strong>VERIFY</strong>, or must <strong>ESCALATE</strong>. Briefly explain your reasoning.</p>
+      <div class="practical-field"><label for="handoff-decisions">Your decisions and reasons</label><textarea id="handoff-decisions" data-save-id="m8-practical-decisions" placeholder="Buyer inquiry: ...&#10;Listing update: ...&#10;Showing request: ...&#10;Conflicting transaction dates: ..."></textarea></div>
+      <p class="field-hint">Think about the client's instructions, the available source of truth, your permissions, and the limits of your role.</p>
+      <div class="mark-done-row"><input type="checkbox" id="cb-practical-2" data-complete-id="m8-practice-2"><label for="cb-practical-2">I have reviewed and practiced the support decisions</label></div>
+    </section>
+
+    <section id="practical-3">
+      <div class="eyebrow"><span class="num">3</span> PRACTICE</div>
+      <h2>Prepare a Short Client Status Update</h2>
+      <p>Write a concise update that tells the client what is ready, what is pending, and what needs their attention. Keep it factual. Do not report an item as complete if it still needs clarification or verification.</p>
+      <div class="practical-field"><label for="handoff-status">Your client status update</label><textarea id="handoff-status" data-save-id="m8-practical-status" placeholder="Completed: ...&#10;Pending: ...&#10;Needs your clarification or decision: ..."></textarea></div>
+      <div class="mark-done-row"><input type="checkbox" id="cb-practical-3" data-complete-id="m8-practice-3"><label for="cb-practical-3">I have practiced writing the client status update</label></div>
+    </section>
+
+<section id="quiz">
       <h2>Knowledge Check</h2>
       <p>10 questions. You can retry as many times as you like.</p>
       <div class="card" data-quiz="m8-quiz" data-pass-percent="80">
