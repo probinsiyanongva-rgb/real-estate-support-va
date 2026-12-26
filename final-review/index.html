@@ -63,14 +63,14 @@
     <section id="overview" class="final-hero">
       <div class="eyebrow" style="color:#f0d58e">PVA Academy · Final Stage</div>
       <h1>Course Completion &amp; Certificate</h1>
-      <p>You've reached the final stage. This page checks the required learning activities across all eight modules. When every requirement is complete, you can generate your Certificate of Completion here—without submitting a portfolio or waiting for an individual review.</p>
+      <p>You've reached the final stage. This page checks the seven required knowledge checks across the six foundation modules and the practical application. When every requirement is complete, you can generate your Certificate of Completion here—without submitting a portfolio or waiting for an individual review.</p>
     </section>
 
     <div class="notice"><strong>What this certificate means:</strong> it records that you completed this self-paced foundation course. Your progress is checked in your own browser, knowledge checks are not proctored, your identity is not verified, and no one reviews your portfolio. It is not a real estate license, a professional certification or accreditation, and it does not guarantee employment.</div>
 
     <section id="requirements" class="final-panel">
       <h2>Required learning progress</h2>
-      <p>Complete the lesson sections, applied activities, practice artifacts, and knowledge checks in each module. Each knowledge check requires a score of at least 80%. You may review the explanations and retry a check as needed.</p>
+      <p>Pass the knowledge check in each of the six foundation modules and the practical application with a score of at least 80%. You can review the explanations and retry as often as needed. Lesson markers, practice activities, checklists, and portfolio samples are optional and do not affect certificate eligibility.</p>
       <div class="release-progress" id="overallBarWrap" role="progressbar" aria-label="Overall course progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="overallBar"></span></div>
       <div id="moduleGrid" class="release-grid" aria-live="polite"></div>
       <div class="notice warning" id="storageWarning" hidden><strong>Browser storage is unavailable.</strong> Your course progress may not save. Use a standard browser window with site storage enabled before continuing.</div>
@@ -106,7 +106,7 @@
 (function(){
   'use strict';
   var STORE_KEY=RSVA.STORE_KEY;
-  var MODULE_NAMES={"module-1": "Module 1 · Understanding Real Estate Support Work", "module-2": "Module 2 · Real Estate Administrative Support", "module-3": "Module 3 · CRM & Lead Management", "module-4": "Module 4 · Listing Support", "module-5": "Module 5 · Real Estate Research", "module-6": "Module 6 · Transaction Support", "module-7": "Module 7 · Working With Real Estate Tools & Client Systems", "module-8": "Module 8 · Real Estate Support VA Simulation"};
+  var MODULE_NAMES={"module-1": "Module 1 · Understanding Real Estate Support Work", "module-2": "Module 2 · Administrative Support", "module-3": "Module 3 · CRM & Lead Management", "module-4": "Module 4 · Listing Support", "module-5": "Module 5 · Real Estate Research", "module-6": "Module 6 · Transaction Administrative Support", "module-8": "Practical Application"};
   var modules=Object.keys(MODULE_NAMES).map(function(id){return {id:id,name:MODULE_NAMES[id],ids:RSVA.COURSE_REQUIREMENTS[id]}});
   var $=function(id){return document.getElementById(id)};
   var state={store:{},storageOK:true};
@@ -148,8 +148,8 @@
     lead:'This certifies that',
     body:'has completed the self-paced online course',
     course:'Real Estate Support VA',
-    summary:'Foundational learning in real estate administrative support, CRM and lead management, listing support, property research, transaction support, and client-system workflows.',
-    basis:'Requirement: all required activities in Modules 1–8 marked complete and every knowledge check passed at 80% or higher.',
+    summary:'Foundational learning in real estate support, administrative support, CRM and lead management, listing support, property research, transaction administrative support, and practical application.',
+    basis:'Requirement: all seven knowledge checks passed at 80% or higher. Practice activities and portfolio samples are optional.',
     scope:'Self-paced completion recorded in the learner’s own browser. Knowledge checks were not proctored, the learner’s identity was not verified, and no individual portfolio review took place. This is not a real estate license, professional certification, or accreditation, and it does not guarantee employment.',
     issuer:'Probinsiyanong VA Academy',
     tagline:'Practical. Valuable. Authentic.'
