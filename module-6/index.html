@@ -268,7 +268,7 @@
         <div class="eyebrow">DO <span class="tag tag-practice" style="margin-left:.4em">PRACTICE</span></div>
         <h4>Build a Follow-up Queue</h4>
         <p>Review a fictional transaction containing five missing or pending items. For each: identify the missing item, the responsible party, due date, current status, last follow-up, next action, and whether escalation is needed.</p>
-        <table><thead><tr><th>Item</th><th>Responsible Party</th><th>Due</th><th>Status</th><th>Next Action</th></tr></thead><tbody id="fuq-body-l5"></tbody></table>
+        <table><thead><tr><th>Item</th><th>Responsible Party</th><th>Due</th><th>Status</th><th>Last Follow-up</th><th>Next Action</th><th>Escalation?</th></tr></thead><tbody id="fuq-body-l5"></tbody></table>
       </div>
 
       <div class="mark-done-row"><input type="checkbox" id="cb-l5" data-complete-id="m6-l5"><label for="cb-l5">Optional: mark Lesson 6.5 complete</label></div>
@@ -617,7 +617,7 @@
   }
   buildTable("checklist-body", 6, 8, "m6-checklist");
   buildTable("milestone-body", 5, 7, "m6-milestone");
-  buildTable("fuq-body-l5", 5, 5, "m6-fuq-l5");
+  buildTable("fuq-body-l5", 7, 5, "m6-fuq-l5");
 
   // ---- Lesson 6.8: six transaction situations ----
   var l8Scenarios = [
